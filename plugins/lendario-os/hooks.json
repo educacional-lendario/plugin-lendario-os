@@ -1,0 +1,18 @@
+{
+  "lendario-os": {
+    "enabled": true,
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "node ./scripts/los.mjs brief --antigravity",
+        "timeout": 10
+      }
+    ],
+    "PreInvocation": [
+      { "type": "command", "command": "node ./scripts/los.mjs architecture-hook", "timeout": 10 }
+    ],
+    "Stop": [
+      { "type": "command", "command": "node ./scripts/los.mjs architecture-hook", "timeout": 10 }
+    ]
+  }
+}

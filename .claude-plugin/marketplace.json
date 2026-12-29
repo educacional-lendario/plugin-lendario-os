@@ -1,11 +1,11 @@
 {
-  "name": "enterprise-os",
-  "description": "EnterpriseOS, um MHTE (Minimal Harness Thin for Entrepreneurs).",
+  "name": "lendario-os",
+  "description": "Lendário OS, um MHTE (Minimal Harness Thin for Entrepreneurs).",
   "owner": { "name": "Alan Nicolas" },
   "plugins": [
     {
-      "name": "enterprise-os",
-      "source": "./plugins/enterprise-os",
+      "name": "lendario-os",
+      "source": "./plugins/lendario-os",
       "category": "development",
       "homepage": "https://github.com/educacional-lendario/plugin-lendario-os",
       "description": "MHTE: Minimal Harness Thin for Entrepreneurs. A sua software house, sem você ser técnico. Do pedido ao software testado e revisado."

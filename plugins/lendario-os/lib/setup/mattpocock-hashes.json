@@ -1,0 +1,872 @@
+{
+  "collection": "mattpocock/skills",
+  "repository": "https://github.com/mattpocock/skills",
+  "generated_at": "2026-12-29",
+  "version_count": 386,
+  "replacements": {
+    "grill-me": {
+      "los_skill": "los-spec",
+      "reason": "Esclarece requisitos e fecha decisões antes de construir."
+    },
+    "grill-with-docs": {
+      "los_skill": "los-spec",
+      "reason": "Lê código e documentação para fechar a especificação."
+    },
+    "grilling": {
+      "los_skill": "los-spec",
+      "reason": "Conduz o levantamento de requisitos e aprovação da especificação."
+    },
+    "domain-modeling": {
+      "los_skill": "los-spec",
+      "reason": "Define contratos, termos e limites do domínio na especificação."
+    },
+    "to-prd": {
+      "los_skill": "los-spec",
+      "reason": "Escreve a especificação verificável com resultado esperado e requisitos."
+    },
+    "to-issues": {
+      "los_skill": "los-plan",
+      "reason": "Fatia a especificação aprovada em tarefas verticais com casos rastreados."
+    },
+    "triage": {
+      "los_skill": "los-plan",
+      "reason": "Prioriza tarefas, bloqueios e fila de trabalho."
+    },
+    "request-refactor-plan": {
+      "los_skill": "los-plan",
+      "reason": "Planeja refatorações estruturais em fatias seguras."
+    },
+    "qa": {
+      "los_skill": "los-plan",
+      "reason": "Transforma requisitos em casos de verificação rastreados."
+    },
+    "tdd": {
+      "los_skill": "los-build",
+      "reason": "Conduz o ciclo vermelho-verde-refatoração com prova registrada pela CLI."
+    },
+    "review": {
+      "los_skill": "los-review",
+      "reason": "Executa revisão independente contra a especificação e as regras do projeto."
+    },
+    "diagnose": {
+      "los_skill": "los-debug",
+      "reason": "Investiga a causa-raiz de falhas, lentidão e testes instáveis."
+    },
+    "design-an-interface": {
+      "los_skill": "los-design",
+      "reason": "Desenha fluxos, hierarquia, estados de recuperação e protótipos de interface."
+    },
+    "prototype": {
+      "los_skill": "los-design",
+      "reason": "Compara alternativas de interação com protótipos verificáveis."
+    },
+    "research": {
+      "los_skill": "los-research",
+      "reason": "Conduz pesquisa técnica, validação de produto e dossiês com fontes."
+    },
+    "improve-codebase-architecture": {
+      "los_skill": "los-research",
+      "reason": "Analisa a arquitetura do repositório e gera relatórios e mapas verificáveis."
+    },
+    "autoreview": {
+      "los_skill": "los-review",
+      "reason": "Coordena revisão independente de código e especificação com parecer assinado."
+    }
+  },
+  "published": {
+    "ask-matt": {
+      "hashes": [
+        "0d059b3a2b79f3ff1c4b4996",
+        "0d6e038c70ecb20068a015e8",
+        "14cab427869ff26177b0af63",
+        "1fa584159bbc3c83a2f007da",
+        "2195f424441b60f8d3e4f2e3",
+        "269339a670b77c42437f83be",
+        "2bbd9df67e979b2e29768eb9",
+        "2bc21994e4362a54186dca58",
+        "2f1e9ced2996916f275c0228",
+        "33a6b946e28c3f6b563e4170",
+        "38309d8a46b1963aa370b0a8",
+        "4fca8787ad7e32ef6fbb8e7c",
+        "51ff98d3609830993c8676d0",
+        "56092b0e16cfe7e6184d36a5",
+        "5998abc4b247ca72bdaf6a5e",
+        "5aefe6bc99b752e2db6bc7a9",
+        "644637b4cdc296339f956614",
+        "73d134136075bb542755d20c",
+        "7aef729a5a53ad6b0f95e134",
+        "87b08b9ef0d36488d720f841",
+        "8cf642b68e84096c322c278f",
+        "b5c2b4adf690f63cec730ecb",
+        "b844760f194949ed7b971544",
+        "b9817e01ebd206e4f5a8fb37",
+        "c36a485deb3f6cb583025193",
+        "c79e3252f1bbe8cd8bb77dc5",
+        "e1a69950d060abf37346df1b",
+        "f449c75489eaacb2eeee385c",
+        "f7b7d8eeff0985c658d02ff4",
+        "fd4d6f79f951c0bf24d0b06c"
+      ],
+      "latest": [
+        "7aef729a5a53ad6b0f95e134"
+      ]
+    },
+    "batch-grill-me": {
+      "hashes": [
+        "f4857703893ae8c48afe95d3"
+      ],
+      "latest": []
+    },
+    "caveman": {
+      "hashes": [
+        "09b1ab3dac8ca2fecb00d230",
+        "21968853bfe5c0f8bb6c6aad"
+      ],
+      "latest": []
+    },
+    "chief-of-staff": {
+      "hashes": [
+        "12d9fdb8f7b2c106d8569740",
+        "644fd4fee23bb0c660644de1",
+        "64f7897bc44ccb2885665cc3",
+        "8aa9ed37953bc351f700848f",
+        "aa234d5c1cc89bc6416b6661",
+        "f24e41dce55d244fe0ac7d03"
+      ],
+      "latest": []
+    },
+    "claude-handoff": {
+      "hashes": [
+        "1294e18a57c0fabdd1950bdf",
+        "9b92ea23b0d3808e1088ff33",
+        "d01d2dd1aea839d8626bbba5",
+        "fb673f065e7e6666421b4299"
+      ],
+      "latest": [
+        "9b92ea23b0d3808e1088ff33"
+      ]
+    },
+    "code-review": {
+      "hashes": [
+        "0bb4e329ef21cc0c8d1facfd",
+        "116faf5fb97699763ec99fcc",
+        "1c1020ea34b2bee32d99bd75",
+        "639a34c399c9a5966f2290f2",
+        "70e259e5e8bfd57defdaba7b",
+        "93703501136e8616a69fdfd7",
+        "994a9792d2f6a42faec5793e",
+        "b4ebf716a1d81d5901bea6d6",
+        "b751aecf203f08dfb9914898",
+        "c0684a02b0fb41b913a87e70",
+        "d8bd317da293932c654738be",
+        "e10adec59ea43f9ef9151ffe"
+      ],
+      "latest": [
+        "1c1020ea34b2bee32d99bd75"
+      ]
+    },
+    "codebase-design": {
+      "hashes": [
+        "09f76108795a6bb5b07ecbd4",
+        "6b8a8da15dd8e414d7c7c658",
+        "8a77c1c607e1b563ec5c8e73"
+      ],
+      "latest": [
+        "8a77c1c607e1b563ec5c8e73"
+      ]
+    },
+    "decision-mapping": {
+      "hashes": [
+        "0b20f95d5a7f31ff745edaf4",
+        "509f9ed81317d995b67f145e",
+        "93012a99c20be42fa8b22561",
+        "be01d2e4d5d40fb781cd5c35",
+        "f32924550d640adf499b7beb"
+      ],
+      "latest": []
+    },
+    "design-an-interface": {
+      "hashes": [
+        "20f7b3d7256464f09100f63d"
+      ],
+      "latest": []
+    },
+    "diagnose": {
+      "hashes": [
+        "cdae59b4a28c5175120aa1e4",
+        "f2cabb104fc7a49bcf437345"
+      ],
+      "latest": []
+    },
+    "diagnosing-bugs": {
+      "hashes": [
+        "126708bbc0f948324d2a8ee2",
+        "1ff568643bb7032afcb1738d",
+        "24d6f0cf5b03cb8221a3fef3",
+        "2c40054d2fa36e08c222ce40",
+        "4106ae60ff0ed1220a487921",
+        "41a936ab44e3eedf7c82918b",
+        "b72ce4d536f82ec4e0efbd9b",
+        "bf0ebac57760473577c0cf92",
+        "cf3a34b29fc102706362c9f8",
+        "e42573a556cc4abd3043a238",
+        "fd1e4abe7d582fc55a54959f"
+      ],
+      "latest": [
+        "bf0ebac57760473577c0cf92"
+      ]
+    },
+    "domain-model": {
+      "hashes": [
+        "65ae95c1aad7097107fc21d1",
+        "9ab91fe3ce4e60fc6517167a"
+      ],
+      "latest": []
+    },
+    "domain-modeling": {
+      "hashes": [
+        "0c380264c2be5906abb6b635",
+        "37dda4b5dab240cf5c9a0a3f",
+        "482c6d6c2776e8641af9ecf1",
+        "8797aa1ba9975c5312bdf7e4",
+        "99e2b984d109227c0cd2e7f5",
+        "aa60e2c84b0e5020037cf8bf",
+        "c98974d5c8464ddf955398b1",
+        "d17490a4bf3ad05edd1e0e18",
+        "f2ae2cbfa5e2d0e50adbaf8c"
+      ],
+      "latest": [
+        "482c6d6c2776e8641af9ecf1"
+      ]
+    },
+    "ea": {
+      "hashes": [
+        "9e0ca30ce357f33ce6e6b3a3"
+      ],
+      "latest": [
+        "9e0ca30ce357f33ce6e6b3a3"
+      ]
+    },
+    "edit-article": {
+      "hashes": [
+        "01fb785eb540b3b195952273"
+      ],
+      "latest": []
+    },
+    "git-guardrails-claude-code": {
+      "hashes": [
+        "667cd52c45b5ec94be3451e3",
+        "80a323eccb8aad8f413f89df"
+      ],
+      "latest": [
+        "667cd52c45b5ec94be3451e3"
+      ]
+    },
+    "github-triage": {
+      "hashes": [
+        "04ace959992d16efaa01368f",
+        "17eaf5f7379be75ae5745e40",
+        "87487bff1a4c330aff0b8f7e",
+        "99183c630bd3e0ebdafdc0aa",
+        "ee5b4179afea17889df5adec"
+      ],
+      "latest": []
+    },
+    "grill-me": {
+      "hashes": [
+        "2630167f799732d4b3bb873b",
+        "7a20bffc8c548a77c8bb10c2",
+        "9bbac8e5ea75759d996ae678",
+        "b490ae05dfea2d5deb5757af",
+        "fbc045e179657cd565df6741"
+      ],
+      "latest": [
+        "b490ae05dfea2d5deb5757af"
+      ]
+    },
+    "grill-with-docs": {
+      "hashes": [
+        "2118a79ea6379e427a96a0f3",
+        "2a5f1901c292039bb7858fb4",
+        "9d3c02317137770d8cff7ab0",
+        "e28639f0c8e021cadd0e60a5",
+        "fb9cb5a65abaec3f5f32bff7"
+      ],
+      "latest": [
+        "e28639f0c8e021cadd0e60a5"
+      ]
+    },
+    "grilling": {
+      "hashes": [
+        "1e10a2fad63d99c5ffe65ad6",
+        "2448a3d97d5bbe1f0f8ec882",
+        "33b009f5b33d8e3896747b78",
+        "490b4b5d1a7520f2ad1cd868",
+        "4e8694f6cfe09473ecc898c4",
+        "59af63b25b34112e243bfbfa",
+        "5b5973f630e1cea19f647e09",
+        "645804db16166d6c89f0a87c",
+        "6905f87ee98d985c16e73aed",
+        "75459946bf5dd7fbf9661de0",
+        "8894b544dbd1f4b49d011620",
+        "9397b9c8302f76ed81d4190f",
+        "a269e360f48221a8c94652a4",
+        "bba874e82eb7505f2433431f",
+        "c758e3067350a7b6142d12a1",
+        "dcf183ba71f47746dd04cd9b"
+      ],
+      "latest": [
+        "33b009f5b33d8e3896747b78"
+      ]
+    },
+    "handoff": {
+      "hashes": [
+        "6c73a2e669b6531a431e9b86",
+        "a55eb04d5f4f97b42f2c8c74",
+        "aceef23256d5f87987d57d3d",
+        "b3c7899057ef113c29185dcf",
+        "e1caa7c207ddabd729d62aa3",
+        "e3efbc12e782ba09c24e04e5",
+        "e41f614544eea834d8770a55",
+        "f612d9c58e0277ddc7f3e494"
+      ],
+      "latest": [
+        "f612d9c58e0277ddc7f3e494"
+      ]
+    },
+    "implement": {
+      "hashes": [
+        "28c353d174094c1829368160",
+        "4e12757ce6521ace708ac958",
+        "771354e2597a1818c4191109",
+        "785aeb326a72f98211ce02b7",
+        "99338e834c7ea73c998eab4b",
+        "9bba15d86fd1170e356777be",
+        "d4d83b43407b6e0162794784",
+        "f1b7412cd6c9eb2df532709b",
+        "f961de4ceb362c9c6a4837dc"
+      ],
+      "latest": [
+        "9bba15d86fd1170e356777be"
+      ]
+    },
+    "implement-spec": {
+      "hashes": [
+        "10d763a8fa44de1e964c7b41",
+        "14a70932888309caf568a7d5",
+        "2da1e586a09bc912ec563ead",
+        "416801249899090d422ad128",
+        "5e6e267a643139f87e3f6f78",
+        "a440cbe43cd1b60f52619302",
+        "d3081b89246d26cb49023542"
+      ],
+      "latest": [
+        "10d763a8fa44de1e964c7b41"
+      ]
+    },
+    "improve-codebase-architecture": {
+      "hashes": [
+        "0c9cf3d0e24e6a5fc51d0e75",
+        "11792889662b24ff2540e626",
+        "3096d33a277a4ccb08472943",
+        "5c8d0f47be4eb885b4350d33",
+        "5f1de8d10126933e35f87b7c",
+        "64c4250a2db9c03a07f431a6",
+        "6c15913865ab76780e5d7703",
+        "76010d17f0436e1fcd538642",
+        "94f6bd58cf9745ac736fd5f5",
+        "9c1ada143794f78bd500c39d",
+        "a5545e06a9e5efab7a1b1a38",
+        "b8b3319fe02fa3abbf77127a",
+        "b8f079d56a9fad02ca628dbd",
+        "bdbf36da9269b439841a796a",
+        "d5eb88d718e9e5e8d7093308",
+        "eb3899afad5bf264f884d714",
+        "ec049e3ad5418192e3a4d63f",
+        "fa68928f346a846327f35a2d",
+        "fd26c8afa22cfb287dea2e1d"
+      ],
+      "latest": [
+        "5c8d0f47be4eb885b4350d33"
+      ]
+    },
+    "loop-me": {
+      "hashes": [
+        "408358175c89b1d91218c370",
+        "861ade61c0c6ee19bea2fd7e",
+        "d1766ed34073cdfda2cfa090"
+      ],
+      "latest": [
+        "408358175c89b1d91218c370"
+      ]
+    },
+    "migrate-to-shoehorn": {
+      "hashes": [
+        "ef806c71542f9700274bae8f"
+      ],
+      "latest": [
+        "ef806c71542f9700274bae8f"
+      ]
+    },
+    "obsidian-vault": {
+      "hashes": [
+        "fbd35cf924a71a356880e8e6"
+      ],
+      "latest": []
+    },
+    "perfect-docs": {
+      "hashes": [
+        "b1f7aa8939feb289e579168d",
+        "ca8cdba7161bca498b3b580e"
+      ],
+      "latest": [
+        "b1f7aa8939feb289e579168d"
+      ]
+    },
+    "pr": {
+      "hashes": [
+        "0f5b136bbacd5e030070414b",
+        "70b86eb302d697e97dc4f7ec",
+        "79d768fe266da63d21cde019",
+        "bb2f9427da7c83ec95abf120",
+        "cfe2ecacd35a7f548a837d58",
+        "de9514d2fa4d201bf0d492f0"
+      ],
+      "latest": [
+        "bb2f9427da7c83ec95abf120"
+      ]
+    },
+    "prd-to-issues": {
+      "hashes": [
+        "0050684595d4b634e7e86b3b",
+        "3f453dc6cdc5d060b0e2083f",
+        "973d8c81018bf122db3bdb1b"
+      ],
+      "latest": []
+    },
+    "prototype": {
+      "hashes": [
+        "02af41aac70ce2c681f25abf",
+        "213bcb9f943ccf7242abde1a",
+        "6ce18d7c680ac75c8cc9e70a",
+        "6ea4253de334104cc14b2f11",
+        "82e6e1786ad166606c782429",
+        "8348dd7c8c139416fc9b08a7",
+        "a17864c76925fa7e39b254eb",
+        "a83b2ecefee7b122921f7cbe",
+        "d223d3058a10c68d392d49ba",
+        "d8d6f0b04bd06e2130c04945",
+        "fdc6df98bd423e151546ca55"
+      ],
+      "latest": [
+        "02af41aac70ce2c681f25abf"
+      ]
+    },
+    "qa": {
+      "hashes": [
+        "b25ef4a28da753687f82dfae"
+      ],
+      "latest": []
+    },
+    "request-refactor-plan": {
+      "hashes": [
+        "508474f5cbffa6286a33c09f",
+        "6129d7a31ee4ed99b8f4a191"
+      ],
+      "latest": []
+    },
+    "research": {
+      "hashes": [
+        "cba55b70f2bf00b01ef019ef",
+        "e6fcb338825dbf2997e3db25",
+        "f6733c937d5ba217930f7c26"
+      ],
+      "latest": [
+        "f6733c937d5ba217930f7c26"
+      ]
+    },
+    "resolving-merge-conflicts": {
+      "hashes": [
+        "b3cf2142b1222d70a8b0bc6e"
+      ],
+      "latest": []
+    },
+    "retro": {
+      "hashes": [
+        "20ee0cbd89c8f6406e3c23fa",
+        "a80a05a78567b1df399f68fb",
+        "f27499151f57e59413dfe14d"
+      ],
+      "latest": [
+        "a80a05a78567b1df399f68fb"
+      ]
+    },
+    "review": {
+      "hashes": [
+        "074ff37ebebf9d855745dbab",
+        "80f0b9cd89f30fb35499693b"
+      ],
+      "latest": []
+    },
+    "scaffold-exercises": {
+      "hashes": [
+        "5fedc73d66b0831afadbbbc4",
+        "a829c6afcd54e33d0e7bdb64"
+      ],
+      "latest": [
+        "5fedc73d66b0831afadbbbc4"
+      ]
+    },
+    "setup-deep-modules": {
+      "hashes": [
+        "347bd40b467bfa60cf12d952"
+      ],
+      "latest": []
+    },
+    "setup-matt-pocock-skills": {
+      "hashes": [
+        "046b2e303a7156f5891bbc92",
+        "1a7d7db597416b30597e2dfe",
+        "1c78ef67ee89c1a9f0f863a7",
+        "2466a62e4f03f29d91a9b862",
+        "3cbcd8caacea57c5ff158de8",
+        "5fd9035f70e4cd7bd37b9f2b",
+        "61431681fb02d35fabf19778",
+        "6a52a077409605b3121ef05a",
+        "8621fd098f8d6b58c65261f0",
+        "9a6b7285f408b07d310127df",
+        "9d32a12143a70af25dc43c12",
+        "a8644ee3f52d1f1eb25cb0af",
+        "aea2b2c43fe73b97223cbfdb",
+        "b67704a36e323f7ef4b680f1",
+        "cb0889e590eb4adff775780c",
+        "e71563afd9691dd0bf7d87ce",
+        "eb33707af4f5840391139e32",
+        "ec38c550bc6e9d40b08bc245",
+        "ec9afe056de8e7f14038707a"
+      ],
+      "latest": [
+        "5fd9035f70e4cd7bd37b9f2b"
+      ]
+    },
+    "setup-pre-commit": {
+      "hashes": [
+        "9e563cd8a7bef4551207bed4",
+        "ad70065a78e593fee9a30cee"
+      ],
+      "latest": []
+    },
+    "setup-ts-deep-modules": {
+      "hashes": [
+        "09263ae02e843a4de68d45a8",
+        "4cc3a100570af515c5a6d248",
+        "82f0e5d1873a2c826d9e1e28",
+        "868d1488c55b5314e657e158",
+        "945cc9e28441277e9b8f7924"
+      ],
+      "latest": [
+        "09263ae02e843a4de68d45a8"
+      ]
+    },
+    "software-factory": {
+      "hashes": [
+        "0b3f899147933dc5acf3382d",
+        "5ee53353bb1d60a000613159",
+        "6e9631dbbafc7f1e34eaae8d"
+      ],
+      "latest": [
+        "0b3f899147933dc5acf3382d"
+      ]
+    },
+    "tdd": {
+      "hashes": [
+        "0f8f1590d8ba88c23e25d160",
+        "0fa3e5d7312ca8abff358183",
+        "25fb3c82ad3506634340fa9f",
+        "32f0bb0466c415c8c99ff680",
+        "57cf5028faeec8c179df8ed4",
+        "6969ef52956f402b4fbae938",
+        "712d8286a4727658e3c7e4e8",
+        "7e9335aad6aaf5b006ad995e",
+        "7f38b778773da10e7775e817",
+        "84ae22bb554fca4addf373d2",
+        "8f64689dd8cb1fd7bdb43c19",
+        "9175a91f9a04fb0790408fcd",
+        "91fdaa498b1ec643af6b825b",
+        "94598e7f02213f4fa9617318",
+        "a5500864399ebc55bc2614f4",
+        "ec391302d8fbaac1749aec10"
+      ],
+      "latest": [
+        "a5500864399ebc55bc2614f4"
+      ]
+    },
+    "teach": {
+      "hashes": [
+        "34dad24ec21c54c8ec6fbb62",
+        "5db69fc96c57e199454a3cfc",
+        "7c126df4e960995b7c4130ee",
+        "ade9fa660e88ae9b72aebb5c",
+        "b9344e8c37f29dbbd67a7580",
+        "d3ffd009cd38d8081738bd04",
+        "e4793934bd705ecf65d20a54",
+        "f1cf4ff023b515a0d631b6df"
+      ],
+      "latest": [
+        "f1cf4ff023b515a0d631b6df"
+      ]
+    },
+    "to-issues": {
+      "hashes": [
+        "3c883f0341836177cff68c14",
+        "50231595e1818761e3e8152a",
+        "58806c7d394ca0ae5be35549",
+        "5d15d6b8e3c595166de8e9ba",
+        "8eb327d7023ac54cf8d625d1",
+        "c150a75dc62cf211dcaf56f3",
+        "c5dc7e2a5b6d0b1c1e98f868",
+        "f9a17f34cb0659cf4fbdf0b4",
+        "fc3d1e842755be89cbbb6a1c"
+      ],
+      "latest": []
+    },
+    "to-plan": {
+      "hashes": [
+        "49a0bac09766e9ee3c245e1c"
+      ],
+      "latest": []
+    },
+    "to-prd": {
+      "hashes": [
+        "37dc4841e83e0dda9ed8f250",
+        "4c22b019185fe456c7aa9692",
+        "751d69bf4fe7506a6999dc67",
+        "8aa5b0b6565f786e7a45c1f5",
+        "a8b12e191eb87d03034c19b2",
+        "e2fceb10a707938ac8d9f8d4"
+      ],
+      "latest": []
+    },
+    "to-questionnaire": {
+      "hashes": [
+        "3bfabf02beec499d91bd2385",
+        "77f264f1dce3a9c3f0ccfe93",
+        "816d3c78889eb35fcfc613da"
+      ],
+      "latest": [
+        "816d3c78889eb35fcfc613da"
+      ]
+    },
+    "to-spec": {
+      "hashes": [
+        "32babd2593d204d58cf33ed6",
+        "480609bdfeca30f9824f89d1",
+        "5c5184aa5867ecdd5f04c610",
+        "9b9e7e68fc178914fddc70fb",
+        "c981214eeac781d9d32415b6",
+        "d45933316d1ff21e652ca908",
+        "dcedc039e6949b534da94d2e",
+        "eb6a9eaf95e0005878345430"
+      ],
+      "latest": [
+        "32babd2593d204d58cf33ed6"
+      ]
+    },
+    "to-tickets": {
+      "hashes": [
+        "333b6a4a3f5c3677f315218f",
+        "3b50cb70572abe164a3a8b17",
+        "40719525599bc600bea5f672",
+        "4f5d02bd2ff7dca30d0b0c96",
+        "732ee81b2ddf6caabdfd4175",
+        "748978dfce1bbc64c4273a6a",
+        "806738558444199ae1723018",
+        "98293efb426a8669a419ab3b",
+        "9bd0345ee233dc45dabe5170",
+        "c5e44bbbf7418ae5cc2cc2ed",
+        "d96fcd781f17d31622a9211e",
+        "fcabb64a80528a10b9ce5762"
+      ],
+      "latest": [
+        "9bd0345ee233dc45dabe5170"
+      ]
+    },
+    "triage": {
+      "hashes": [
+        "036d131096be1a792acd4321",
+        "0511f3bb1711dd8863b94ccd",
+        "2ae2a9dad769fb8521c3db0c",
+        "2e8befcd3f15fd3c0cf1210f",
+        "3c713ea3cc3eb6aa8dfbd51a",
+        "507fea974af8e36c5e077650",
+        "a441f0fe0002d800f634dc66",
+        "b1918427d204bc69aac4d3e2",
+        "bd02cf0bc5a433b46ea19bbf",
+        "e61a97d9bc9e8ecac95c0065",
+        "f5aa96a5b7150f0ef4415639",
+        "fbbc60032c1a0619f83986da"
+      ],
+      "latest": [
+        "fbbc60032c1a0619f83986da"
+      ]
+    },
+    "triage-issue": {
+      "hashes": [
+        "22c614a776d51573da3681e1"
+      ],
+      "latest": []
+    },
+    "ubiquitous-language": {
+      "hashes": [
+        "993f634cc649252e18194b28"
+      ],
+      "latest": []
+    },
+    "wait-what": {
+      "hashes": [
+        "19459f894e9fb1029359686e",
+        "45f418b7766cce4eba6190ae",
+        "86469f821893aaf34d940c01",
+        "92d9006a03eff0908aa19587",
+        "f384b05f68ff43f52752ab18",
+        "f7810b6219f91b3a7b5cbe7f"
+      ],
+      "latest": [
+        "19459f894e9fb1029359686e"
+      ]
+    },
+    "wayfinder": {
+      "hashes": [
+        "045f3d6104e10e713ab71535",
+        "072844b7cc0c6a50ca5a5cf8",
+        "0ab46ce630ef3759ffcf2cad",
+        "0f0715547aa315acecb508ce",
+        "122edb8040069943b0ac4c70",
+        "12e2a58612e50a31857a057d",
+        "20d3fba0ff269cf01990287d",
+        "34ec8c4ec54a2926543a4eb2",
+        "3a1a745dbfc7aa0392d675fd",
+        "4861ca140a291b3a65d805ff",
+        "556447cf496168f47a87bb09",
+        "56beb0efad3bb9325b6018ca",
+        "5719a75e80d9ff589ea90858",
+        "65f6d2b5776bf442d0a2fb35",
+        "6f1769079cc2bb32d1ab3a99",
+        "72672bc01218dc626fd972fd",
+        "7b16e27e82f4cd87e02e4898",
+        "80c126276dfe349cf36aacd7",
+        "97fbfbafe2b285fa0618ce21",
+        "9c9921ede6980f2bc7febf10",
+        "a657f0d22d855d8a7a73c6cb",
+        "b170f6b808fe3732c63efa05",
+        "b2afda49372a9281b64c558d",
+        "b9b498f23f29a21786f8d89a",
+        "bb7121cf95f1665104223c46",
+        "c1b8f8a0be13a08a2af53afe",
+        "cf4fb6c74f43068e2d18002e",
+        "ec31622d37f0037a089621df",
+        "f0630988239fc23382f5ec39",
+        "f078c996289dfbbfcf1bc6ff",
+        "f65f7138cd15ef187c145810"
+      ],
+      "latest": [
+        "cf4fb6c74f43068e2d18002e"
+      ]
+    },
+    "wayfinding": {
+      "hashes": [
+        "767825e807db123c4a4c9f09"
+      ],
+      "latest": []
+    },
+    "wizard": {
+      "hashes": [
+        "1351ec751a9203a9276a1727",
+        "1519a972c4100e5845896e78",
+        "552ccf0aad2c6f6edbdfa745",
+        "dc6a4c154922e76083ffdc73",
+        "efba4f088d59aa3f3122b6b7"
+      ],
+      "latest": [
+        "efba4f088d59aa3f3122b6b7"
+      ]
+    },
+    "write-a-prd": {
+      "hashes": [
+        "1e9a8e3cb89a0e46b6a91391",
+        "529e9fec81291026671befa2",
+        "6ba776af5c27fd9790574e9d",
+        "ff6300e63530a7096ef5b1f1"
+      ],
+      "latest": []
+    },
+    "write-a-skill": {
+      "hashes": [
+        "2ba374c686ba56de07aa0e72",
+        "c63c3474313be92bb02f5dd2"
+      ],
+      "latest": []
+    },
+    "writing-beats": {
+      "hashes": [
+        "3b6f0f12fc23ad54cd6b258c",
+        "5aac6542c83b84215b35e114"
+      ],
+      "latest": [
+        "3b6f0f12fc23ad54cd6b258c"
+      ]
+    },
+    "writing-for-agents": {
+      "hashes": [
+        "482e371e48efc2dbb401aef7",
+        "7367548797ce37d4d03ec9d5",
+        "744d93ea082a12d5195291e5"
+      ],
+      "latest": [
+        "482e371e48efc2dbb401aef7"
+      ]
+    },
+    "writing-fragments": {
+      "hashes": [
+        "00b5f0feb21497afdcfa5c9e",
+        "1fd60317ce34a31180785449",
+        "2157ec6dc496a25cb31ac17b",
+        "3dfb48018914e1de8e85262c",
+        "6cfdbd1d6d74b5f3383278d2"
+      ],
+      "latest": [
+        "00b5f0feb21497afdcfa5c9e"
+      ]
+    },
+    "writing-great-skills": {
+      "hashes": [
+        "1818a2f6013c2efa115ef575",
+        "3fc52d73ec3959091e455681",
+        "c9781746fd47f57b6798c74f",
+        "cd5e1b3dba53aa950c4ba1f6",
+        "fdf5bd8f3b1ca2c0eeb2d97f"
+      ],
+      "latest": []
+    },
+    "writing-shape": {
+      "hashes": [
+        "104e3293f7cda4dfcc1b6774",
+        "1a3f04899b4f194fa58a834a",
+        "2d35fecfbe7773d7630281ac",
+        "94549cdc6b3b1ed9d6a85a67"
+      ],
+      "latest": [
+        "2d35fecfbe7773d7630281ac"
+      ]
+    },
+    "zoom-out": {
+      "hashes": [
+        "221239f1be3828d355b5f8e6",
+        "9c24c3c82de0e392a265efbc",
+        "ce4de7750163bcba603d96c0",
+        "fecc0e1c12fef83cbd28058d"
+      ],
+      "latest": []
+    }
+  }
+}

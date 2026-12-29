@@ -1,0 +1,13 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "lendario-os",
+  "displayName": "Lendário OS",
+  "logo": "assets/lendario-os.svg",
+  "version": "0.6.0",
+  "description": "MHTE: Minimal Harness Thin for Entrepreneurs. A sua software house, sem você ser técnico. Do pedido ao software testado e revisado.",
+  "suggestedPrompts": [
+    "Retome a entrega em aberto neste projeto com o Lendário OS.",
+    "Investigue a falha e escreva um teste antes de corrigir.",
+    "Transforme o pedido em uma especificação com critérios de aceite."
+  ]
+}
