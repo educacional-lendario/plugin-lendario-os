@@ -1,6 +1,6 @@
 # Créditos
 
-As treze skills do Lendário OS foram escritas para este produto. As referências abaixo inspiraram os métodos de trabalho. Os projetos originais são independentes do Lendário OS e não precisam ser instalados.
+As treze skills do LendárioOS foram escritas para este produto. As referências abaixo inspiraram os métodos de trabalho. Os projetos originais são independentes do LendárioOS e não precisam ser instalados.
 
 - [LLM Council de Andrej Karpathy](https://github.com/karpathy/llm-council) inspirou as leituras independentes, a crítica com respostas anônimas e a síntese do conselho de modelos.
 - [Skills de Matt Pocock](https://github.com/mattpocock/skills) inspiraram o interrogatório em rodadas de `los-spec` (adaptado da skill `grilling`), as perguntas por ordem de decisão, o uso de exemplos para esclarecer termos, as tarefas de ponta a ponta, os testes por interfaces públicas, o diagnóstico reproduzível e a revisão visual de arquitetura por aprofundamento de módulos em HTML. [Licença](https://github.com/mattpocock/skills/blob/main/LICENSE) · Copyright (c) 2026 Matt Pocock.
@@ -10,7 +10,7 @@ As treze skills do Lendário OS foram escritas para este produto. As referência
 - [Impeccable](https://github.com/pbakaus/impeccable) inspirou a forma de `los-research` e `los-data`, com uma entrada curta, uma tabela de comandos e um guia completo por comando, aberto só quando necessário. Licença Apache 2.0.
 - O método [ORCA de Sophia Prater](https://ooux.com/hi/orcaseries) orientou a identificação dos objetos e relações de uma interação. O [guia de prototipação de Matt Pocock](https://github.com/mattpocock/skills/tree/558baad362af1352fb24c7998d758ba15ed8d581/skills/engineering/prototype) e o [roteiro de verificação de fluxos do ECC](https://github.com/affaan-m/ECC/tree/b5aa19e15c8fd370319ea22f8d1104d42aa0af34/skills/click-path-audit) inspiraram a comparação de alternativas e a conferência do efeito final em `los-design`.
 - [Visual Explainer](https://github.com/nicobailon/visual-explainer), [Playground](https://github.com/anthropics/claude-plugins-official/blob/main/plugins/playground/skills/playground/SKILL.md) e [Build Dashboard](https://github.com/anthropics/knowledge-work-plugins/blob/main/data/skills/build-dashboard/SKILL.md) inspiraram a explicação visual, a experimentação com um caso e a verificação de resultados em `los-visualize`.
-- [REA](https://github.com/morluto/rea) é a ferramenta que o comando `rea` de `los-research` orienta a usar. O Lendário OS não a instala nem copia seu código. Licença MIT.
+- [REA](https://github.com/morluto/rea) é a ferramenta que o comando `rea` de `los-research` orienta a usar. O LendárioOS não a instala nem copia seu código. Licença MIT.
 - [Splinter](https://github.com/supabase/splinter), da Supabase, orientou quais problemas de segurança e desempenho `los data` procura no catálogo.
 - [Squawk](https://github.com/sbdchd/squawk) orientou quais comandos de migração merecem aviso por causa de travas.
 - [Agent Skills da Supabase](https://github.com/supabase/agent-skills) orientou os temas das referências de `los-data`.
@@ -19,7 +19,7 @@ BMad, BMad Method e BMad Core são marcas de BMad Code, LLC. PostgreSQL e Supaba
 
 ## Pesquisa técnica
 
-O fluxo de pesquisa avançada adapta contratos de cobertura, parada, comparação e exportação licenciados nos termos abaixo. O Lendário OS usa sua própria implementação em JavaScript. As bases acadêmicas são serviços independentes.
+O fluxo de pesquisa avançada adapta contratos de cobertura, parada, comparação e exportação licenciados nos termos abaixo. O LendárioOS usa sua própria implementação em JavaScript. As bases acadêmicas são serviços independentes.
 
 MIT License
 

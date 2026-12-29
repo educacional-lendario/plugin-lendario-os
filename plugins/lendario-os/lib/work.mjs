@@ -1,13 +1,20 @@
 import { spawnSync } from 'node:child_process';
-import { existsSync, mkdirSync, readdirSync, readFileSync, realpathSync, statSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, realpathSync, statSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { outcome_plan } from './outcome.mjs';
 import { build_queue, change_activity, flow_status, positive_number, waiting } from './flow.mjs';
-import { PROJECT_DOCS, project_docs } from './research/doc-rot.mjs';
 import { case_proofs, pending_cases, requirements, review_rules, select_case, trace_plan } from './trace.mjs';
 import { LosError, STATE_DIR, fingerprint, has_conflicts, project_environment, resolveCommit, test_snapshot } from './git.mjs';
+import { assert_lease, capture_baseline, checkout_lease_file, start_heartbeat } from './lease.mjs';
 import { SCHEMA_VERSION, council_enabled, now, projectConfigFile, project_path, readProjectConfig, readWork, sha256, state_path, updateWork, with_lock, workDir, record_artifact, write_record } from './store.mjs';
+
+function enforce_lease_if_active(root, slug) {
+  if (process.env.LOS_REQUIRE_LEASE === '1' || existsSync(checkout_lease_file(root))) {
+    return assert_lease(root, { token: process.env.LOS_LEASE_TOKEN, slug });
+  }
+  return null;
+}
 
 const TEMPLATES = fileURLToPath(new URL('../templates/', import.meta.url));
 const UNFILLED = '[[fill:';
@@ -45,25 +52,8 @@ export function initProject(root, { checks, brainProject }) {
     write_record(root, projectConfigFile(root), config, 'project_config', [{ source:'los://init/checks', sha256:sha256(JSON.stringify(config.checks)) }]);
     const ignore = state_path(root, '.gitignore');
     if (!existsSync(ignore)) writeFileSync(ignore, '.lock\n*.tmp\n', { flag: 'wx' });
-    return { ...config, docs: create_docs(root) };
+    return config;
   });
-}
-
-/** Creates only the documents that exist nowhere in the project. */
-function create_docs(root) {
-  const docs = path.join(root, 'docs');
-  const missing = project_docs(root).filter(item => item.code === 'project_doc_missing').map(item => item.file);
-  const listed = readdirSync(root, { withFileTypes: true }).find(entry => entry.name.toLowerCase() === 'docs');
-  const created = !listed || listed.name === 'docs'
-    ? PROJECT_DOCS.map(name => 'docs/' + name).filter(file => missing.includes(file)) : [];
-  if (created.length) mkdirSync(docs, { recursive: true });
-  for (const file of created) {
-    const name = path.basename(file);
-    const body = template(name, {});
-    writeFileSync(path.join(root, file), body, { flag: 'wx' });
-    record_artifact(root, path.join(root, file), body, 'project_doc_template', [{ source: `los://templates/${name}`, sha256: sha256(body) }]);
-  }
-  return { created, problems: project_docs(root) };
 }
 
 export function startWork(root, slug, { title, route = 'full', base, 'no-council': solo }) {
@@ -276,6 +266,16 @@ const node_executable = file => /^node(?:\.exe)?$/i.test(path.win32.basename(fil
 
 /** Runs the check here instead of accepting a claim that it ran. */
 export function verifyWork(root, slug, { ticket = null, command = [], red, change = [], case: case_id, observed, by, code }) {
+  const leased = enforce_lease_if_active(root, slug);
+  const hb = leased ? start_heartbeat(root, { token: process.env.LOS_LEASE_TOKEN, slug }) : null;
+  try {
+    return verifyWorkInner(root, slug, { ticket, command, red, change, case: case_id, observed, by, code });
+  } finally {
+    hb?.stop();
+  }
+}
+
+function verifyWorkInner(root, slug, { ticket = null, command = [], red, change = [], case: case_id, observed, by, code }) {
   const before = readWork(root, slug);
   openWork(before);
   const plan = plan_snapshot(root, before);
@@ -294,12 +294,6 @@ export function verifyWork(root, slug, { ticket = null, command = [], red, chang
   }
   if (!command.length && !checks.length) {
     throw new LosError('no_checks', 'Configure os testes do projeto.', 'los init --check "<comando de teste>"');
-  }
-  // A ticket may still be about to write the documents. The delivery as a whole cannot close without them.
-  const warnings = ticket ? [] : project_docs(root);
-  if (warnings.length && before.route === 'full') {
-    const names = [...new Set(warnings.map(item => item.file))].join(', ');
-    throw new LosError(warnings[0].code, `Complete os documentos do projeto: ${names}.`, warnings.map(item => item.next).join(' '));
   }
   const named = selected && command.length && node_executable(command[0]) && command.includes('--test');
   if (named) {
@@ -395,7 +389,7 @@ export function verifyWork(root, slug, { ticket = null, command = [], red, chang
     if (supplemental && entry.passed) entry.supplemental = true;
     state.verifications.push(entry);
   });
-  return warnings.length ? { ...entry, warnings } : entry;
+  return entry;
 }
 
 function failed_changes(verifications, entry) {
@@ -580,6 +574,7 @@ export function review_key(state, plan, code, checks, recorded) {
 }
 
 export function recordReview(root, slug, { verdict, by, report, code, 'review-key': key }) {
+  enforce_lease_if_active(root, slug);
   if (!['pass', 'changes'].includes(verdict)) throw new LosError('invalid_verdict', 'Use pass ou changes em --verdict.');
   required(by, '--by');
   const file = path.resolve(root, required(report, '--report'));
@@ -684,20 +679,34 @@ export function assess(root, state, plan = plan_snapshot(root, state), read_code
 
 /** Runs the checks once more: state.json may come from another machine, and ignored files are outside the fingerprint. */
 export function finishWork(root, slug) {
-  const before = assess(root, readWork(root, slug));
-  if (before.step !== 'finish') throw new LosError('not_ready', before.reason, `Siga a etapa ${before.step}.`);
-  const last = verifyWork(root, slug, {});
-  if (!last.passed) throw new LosError('checks_failed', 'Os testes do projeto falharam no fechamento.', `los status ${slug}`);
-  updateWork(root, slug, state => {
-    const plan = plan_snapshot(root, state);
-    const again = assess(root, state, plan);
-    if (again.step !== 'finish') throw new LosError('not_ready', again.reason, `Siga a etapa ${again.step}.`);
-    if (plan.outcome) state.outcome_plan = plan.outcome;
-    if (plan.trace) state.final_trace = plan.trace;
-    if (plan.plan_review?.waiver) state.plan_review = plan.plan_review;
-    Object.assign(state, { status: 'done', finished_at: now(), final_fingerprint: state.reviews.at(-1).fingerprint });
-  });
-  return last.warnings;
+  const leased = enforce_lease_if_active(root, slug);
+  const preBaseline = capture_baseline(root);
+  const hb = leased ? start_heartbeat(root, { token: process.env.LOS_LEASE_TOKEN, slug }) : null;
+  try {
+    const before = assess(root, readWork(root, slug));
+    if (before.step !== 'finish') throw new LosError('not_ready', before.reason, `Siga a etapa ${before.step}.`);
+    const last = verifyWork(root, slug, {});
+    if (!last.passed) throw new LosError('checks_failed', 'Os testes do projeto falharam no fechamento.', `los status ${slug}`);
+    if (hb?.error) throw hb.error;
+    enforce_lease_if_active(root, slug);
+    const postBaseline = capture_baseline(root);
+    if (preBaseline.head_sha !== postBaseline.head_sha ||
+        preBaseline.index_tree_hash !== postBaseline.index_tree_hash ||
+        preBaseline.code_tree_hash !== postBaseline.code_tree_hash) {
+      throw new LosError('check_mutated_tree', 'Os checks finais alteraram o repositório durante finish.');
+    }
+    return updateWork(root, slug, state => {
+      const plan = plan_snapshot(root, state);
+      const again = assess(root, state, plan);
+      if (again.step !== 'finish') throw new LosError('not_ready', again.reason, `Siga a etapa ${again.step}.`);
+      if (plan.outcome) state.outcome_plan = plan.outcome;
+      if (plan.trace) state.final_trace = plan.trace;
+      if (plan.plan_review?.waiver) state.plan_review = plan.plan_review;
+      Object.assign(state, { status: 'done', finished_at: now(), final_fingerprint: state.reviews.at(-1).fingerprint });
+    });
+  } finally {
+    hb?.stop();
+  }
 }
 
 export function abandonWork(root, slug, { reason }) {

@@ -647,7 +647,7 @@ function signature(m){
  const sig=model.signature;
  if(!sig)return '';
  const timestamp=new Date(sig.generated_at).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short',timeZone:'UTC'})+' UTC';
- const data=[['Gerado em',timestamp],['Modelo declarado',sig.model],['Ambiente',sig.harness+(sig.harness_version?' '+sig.harness_version:'')+(sig.harness_source==='detected'?' · detectado':' · declarado')],['Sessão',sig.session||'Não informada pelo ambiente'],['Lendário OS',sig.los_version],['Código analisado',sig.commit?(sig.commit+(sig.branch?' · '+sig.branch:'')+(sig.uncommitted_changes?' · com alterações locais':' · sem alterações locais')):'Sem commit identificado']];
+ const data=[['Gerado em',timestamp],['Modelo declarado',sig.model],['Ambiente',sig.harness+(sig.harness_version?' '+sig.harness_version:'')+(sig.harness_source==='detected'?' · detectado':' · declarado')],['Sessão',sig.session||'Não informada pelo ambiente'],['LendárioOS',sig.los_version],['Código analisado',sig.commit?(sig.commit+(sig.branch?' · '+sig.branch:'')+(sig.uncommitted_changes?' · com alterações locais':' · sem alterações locais')):'Sem commit identificado']];
  const records=[...model.maps.flatMap(map=>map.nodes.map(n=>[map.id+'/'+n.id,(model.maps.length>1?map_label(map)+' · ':'')+n.label])),...model.comparisons.map(c=>['comparison/'+c.id,c.title]),...(model.workflows||[]).map(w=>['workflow/'+w.id,w.title])];
  const origins=records.filter(([key])=>sig.origins?.[key]).map(([key,title])=>{
    const o=sig.origins[key];

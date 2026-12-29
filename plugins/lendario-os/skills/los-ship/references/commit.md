@@ -44,7 +44,7 @@ git show --stat --format="%h %s" HEAD
 
 For a rename include both paths. `--only` preserves what someone else staged. Compare the result with the plan before the next group. Never use `git add -A`, `--no-verify`, `reset --hard`, `clean` or stash. If a hook fails, nothing was committed: fix what this change caused and try again. Otherwise report the hook's error and stop.
 
-Committing the same content keeps the Lendário OS proof valid. If a hook rewrites files, run the checks again.
+Committing the same content keeps the LendárioOS proof valid. If a hook rewrites files, run the checks again.
 
 ## 5. Push (only when requested)
 

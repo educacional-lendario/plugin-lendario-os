@@ -1,6 +1,6 @@
 # Reverse engineering
 
-For a question that only a shipped artifact or its execution can answer. The analysis engine is [REA](https://github.com/morluto/rea), an independent MIT tool. Lendário OS does not install or copy it.
+For a question that only a shipped artifact or its execution can answer. The analysis engine is [REA](https://github.com/morluto/rea), an independent MIT tool. LendárioOS does not install or copy it.
 
 Good questions: how does this app store its session, what changed between two versions, which endpoints does this page call, does our own release expose something it should not.
 
@@ -38,7 +38,7 @@ node --version
 npx -y rea-agents@<version> <command> <absolute path> --json
 ```
 
-Compare both Node versions first: REA requires newer releases than Lendário OS does. Pin the version you checked. Run from a trusted folder outside the target, because a project can change what `npx` resolves.
+Compare both Node versions first: REA requires newer releases than LendárioOS does. Pin the version you checked. Run from a trusted folder outside the target, because a project can change what `npx` resolves.
 
 `rea setup` registers the MCP server in the person's assistants. Show its plan and run it only when asked. Run `rea doctor --json` only to diagnose a real block.
 

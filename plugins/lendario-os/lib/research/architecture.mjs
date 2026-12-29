@@ -281,7 +281,7 @@ export function architecture(args) {
   if (temporary || snapshot) {
     const signature = authorship(root, author);
     const folder = path.basename(root).replace(/[^a-z0-9_-]/gi, '-') + '-' + sha256(root).slice(0, 10);
-    const destination = temporary ? project_path(process.env.LOS_HOME || homedir(), 'Documents', 'Lendário OS', folder) : root;
+    const destination = temporary ? project_path(process.env.LOS_HOME || homedir(), 'Documents', 'LendarioOS', folder) : root;
     const subject = model => topic || model.maps[0].id.replaceAll('_','-').replace(/-+/g, '-').slice(0,64).replace(/-$/, '');
     const result = refresh_views(destination, { prepare: records => {
       const preceding = current => {

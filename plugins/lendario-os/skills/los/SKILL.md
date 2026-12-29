@@ -3,7 +3,7 @@ name: los
 description: Start, resume or coordinate software work across sessions. Route new changes and fixes, including authorization, data and money risks.
 ---
 
-# Lendário OS
+# LendárioOS
 
 In every skill, `los` means `node "<folder of this SKILL.md>/../../scripts/los.mjs"`. Run it inside the target project. Read JSON errors and follow `next`. Never edit `state.json` by hand.
 
@@ -15,13 +15,13 @@ When enabled, use the [model council](../los-research/references/council.md) for
 
 Answer directly. Questions and experiments leave work unchanged. When redesigning a process, distinguish defaults from binding constraints.
 
-Route grilling, questioning or brainstorming to [los-spec](../los-spec/SKILL.md), setup to [los-setup](../los-setup/SKILL.md), commits, PRs and operations to [los-ship](../los-ship/SKILL.md), retrospectives to [los-heuristics](../los-heuristics/SKILL.md), facts and architecture to [los-research](../los-research/SKILL.md) (visual form follows the question), documentation to [los-docs](../los-docs/SKILL.md), databases to [los-data](../los-data/SKILL.md). Diagnose unknown causes with [los-debug](../los-debug/SKILL.md).
+Route grilling, questioning or brainstorming to [los-spec](../los-spec/SKILL.md), setup to [los-setup](../los-setup/SKILL.md), commits, PRs and operations to [los-ship](../los-ship/SKILL.md), retrospectives to [los-heuristics](../los-heuristics/SKILL.md), facts and architecture to [los-research](../los-research/SKILL.md) (visual form follows the question), databases to [los-data](../los-data/SKILL.md). Diagnose unknown causes with [los-debug](../los-debug/SKILL.md).
 
-Use [los-design](../los-design/SKILL.md) for UX/UI decisions and prototypes, [los-visualize](../los-visualize/SKILL.md) to explain existing results.
+Use [los-design](../los-design/SKILL.md) for UX/UI decisions and prototypes. Use [los-visualize](../los-visualize/SKILL.md) to explain existing results.
 
-For delivery, check rules. Without `.lendario-os/` in a trusted checkout, use los-setup. Run `los status`. Reassess risk and resume matching work via `los status <slug>`, or start one delivery. [Coordinate shared goals](references/coordination.md) across sessions.
+For delivery, check project rules. Without `.lendario-os/` in a trusted checkout, use los-setup. Run `los status`. Reassess risk and resume matching work via `los status <slug>`, or start one delivery. [Coordinate shared goals](references/coordination.md) across sessions.
 
-For project analysis or structural proposals, use [los-research](../los-research/SKILL.md) and open its report. Skip HTML for code changes.
+For project analysis or structural proposals, follow [los-research](../los-research/SKILL.md) and open its report. Skip HTML for code changes.
 
 ## 2. Pick the smallest route that fits
 

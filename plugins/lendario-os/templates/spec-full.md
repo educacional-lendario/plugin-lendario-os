@@ -15,9 +15,6 @@
 ## Pontos de verificação
 [[fill: interfaces públicas e casos de teste que demonstram cada comportamento]]
 
-## Documentos
-[[fill: a seção de docs/product.md, docs/architecture.md ou docs/design.md que muda com esta entrega, uma seção por linha. Escreva nenhuma se nada muda]]
-
 ## Fora do escopo
 [[fill: o que poderia ser esperado, mas fica fora desta entrega]]
 

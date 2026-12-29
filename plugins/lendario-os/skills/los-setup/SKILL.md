@@ -1,6 +1,6 @@
 ---
 name: los-setup
-description: Set up Lendário OS checks, clean incompatible skills and plugins, align global instructions across Claude Code, Codex and Antigravity, remove AIOX, connect Company Brain, or migrate L0 to L4 folders.
+description: Set up LendárioOS checks, clean incompatible skills and plugins, align global instructions across Claude Code, Codex and Antigravity, remove AIOX, connect Company Brain, or migrate L0 to L4 folders.
 ---
 
 # Set up a project and machine
@@ -9,13 +9,13 @@ description: Set up Lendário OS checks, clean incompatible skills and plugins, 
 
 ## 1. Clean incompatible skills and plugins first
 
-After installing or updating Lendário OS, run the machine-wide preview first:
+After installing or updating LendárioOS, run the machine-wide preview first:
 
 ```
 los setup cleanup --dry-run
 ```
 
-Inspect `candidates_for_judgment`. When a third-party item overlaps an Lendário OS skill, rerun with `--judge` citing the matching `los-*` skill and an exact substring from that item's description. Never judge personal items.
+Inspect `candidates_for_judgment`. When a third-party item overlaps an LendárioOS skill, rerun with `--judge` citing the matching `los-*` skill and an exact substring from that item's description. Never judge personal items.
 
 Show the generated HTML report (`report`, titled "Limpa das ferramentas de IA neste computador") before asking permission. Ask **once** for a single confirmation covering all incompatible items (`interference` and `unnecessary_complexity`), with optional `--except` or `--include`. Apply with `los setup cleanup --confirm <plan_code>`, decline with `los setup cleanup --decline <plan_code>`, or restore a backup with `los setup restore <backup>`.
 
@@ -43,13 +43,11 @@ Configure only the target Git project using the installed user plugin. Read its 
 los init --check "npm test" --check "npm run lint"
 ```
 
-`los init` also creates whichever of `docs/product.md`, `docs/architecture.md` and `docs/design.md` is missing. Tell the person what it returned in `docs`, both the created files and any misplaced one, then open [los-docs](../los-docs/SKILL.md) to fill them from the project. Never move an existing document from here.
-
 If the project has no tests, use build or type checks and state that behaviour is uncovered. Before sharing `.lendario-os/`, review specs, evidence, reviewer names and proposals for sensitive data. For recurring failures, inspect [prevention evidence](../los-heuristics/references/prevention.md) and keep an explicit retirement condition.
 
 ## 5. Company Brain, if they have it
 
-Lendário OS works standalone. Ask once whether they use Company Brain; never search the disk for credentials.
+LendárioOS works standalone. Ask once whether they use Company Brain; never search the disk for credentials.
 
 - **Cloud:** `los brain connect --name <company> --url <address>`. The person sets `COMPANY_BRAIN_TOKEN` (an **agent** token) and `COMPANY_BRAIN_URL` in their environment; never set them yourself or ask for tokens in chat.
 - **Local:** `los brain connect --name <company> --core <company-brain folder> --folder <company folder>`, or `--db <file>`.
@@ -70,4 +68,4 @@ Read [references/from-layered-folders.md](references/from-layered-folders.md).
 
 ## Done when
 
-`los doctor` returns `ok: true` and its `project_docs` check has no warning, or you have told the person exactly what is missing.
+`los doctor` returns `ok: true`, or you have told the person exactly what is missing.

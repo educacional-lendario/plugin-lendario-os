@@ -17,7 +17,16 @@ export class LosError extends Error {
 export function project_environment(extra = {}) {
   const env = { ...process.env, ...extra };
   delete env.COMPANY_BRAIN_TOKEN;
+  delete env.LOS_LEASE_TOKEN;
   return env;
+}
+
+export function index_tree_hash(root) {
+  try {
+    return git(root, ['write-tree']);
+  } catch {
+    return null;
+  }
 }
 
 export function git(cwd, args, env = {}) {
@@ -35,7 +44,7 @@ export function repoRoot(cwd = process.cwd()) {
   try {
     return realpathSync(git(cwd, ['rev-parse', '--show-toplevel']));
   } catch {
-    throw new LosError('not_a_repository', 'Abra o Lendário OS dentro de um repositório Git.', 'Entre na pasta do projeto ou inicialize o Git em um projeto novo.');
+    throw new LosError('not_a_repository', 'Abra o LendárioOS dentro de um repositório Git.', 'Entre na pasta do projeto ou inicialize o Git em um projeto novo.');
   }
 }
 
@@ -85,7 +94,7 @@ export function test_snapshot(root, changes = []) {
 }
 
 /**
- * Content hash of the project as Git stores it, without Lendário OS state. Committing does not change it.
+ * Content hash of the project as Git stores it, without LendárioOS state. Committing does not change it.
  * Repositories inside the project count by content too. Ignored files do not count, so `finish` runs the checks again.
  * With `ref`, hashes that commit. Without it, hashes the working tree, including untracked files that are not ignored.
  * Uses a temporary index and object folder: the user's staging area and repository stay untouched.

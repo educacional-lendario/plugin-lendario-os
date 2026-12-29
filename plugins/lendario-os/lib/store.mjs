@@ -1,4 +1,4 @@
-import { closeSync, existsSync, lstatSync, mkdirSync, openSync, readFileSync, readdirSync, renameSync, rmSync, writeFileSync } from 'node:fs';
+import { closeSync, existsSync, fsyncSync, lstatSync, mkdirSync, openSync, readFileSync, readdirSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { createHash, randomUUID } from 'node:crypto';
 import { homedir } from 'node:os';
 import path from 'node:path';
@@ -24,11 +24,42 @@ export function writeJson(file, value, mode) {
   write_atomic(file, `${JSON.stringify(value, null, 2)}\n`, mode);
 }
 
+const DARWIN_SYSTEM_LINKS = new Set(['/var', '/tmp', '/etc']);
+
+function assert_no_symlink_chain(target) {
+  const resolved = path.resolve(target);
+  const parts = resolved.split(path.sep);
+  let cur = resolved.startsWith(path.sep) ? path.sep : '';
+  for (const part of parts) {
+    if (!part) continue;
+    cur = path.join(cur, part);
+    if (process.platform === 'darwin' && DARWIN_SYSTEM_LINKS.has(cur)) continue;
+    const stat = lstatSync(cur, { throwIfNoEntry: false });
+    if (stat?.isSymbolicLink()) {
+      throw new LosError('unsafe_path', `Confira o link simbólico em ${cur} antes de continuar.`);
+    }
+  }
+}
+
 export function write_atomic(file, content, mode) {
+  assert_no_symlink_chain(file);
   mkdirSync(path.dirname(file), { recursive: true });
   const tmp = `${file}.${randomUUID()}.tmp`;
-  writeFileSync(tmp, content, { mode, flag: 'wx' });
-  renameSync(tmp, file);
+  let fd;
+  try {
+    fd = openSync(tmp, 'wx', mode);
+    writeFileSync(fd, content);
+    fsyncSync(fd);
+    closeSync(fd);
+    fd = null;
+    renameSync(tmp, file);
+  } catch (error) {
+    if (fd !== null && fd !== undefined) {
+      try { closeSync(fd); } catch {}
+    }
+    rmSync(tmp, { force: true });
+    throw error;
+  }
 }
 
 // Work records can arrive from a clone. A symlink in any component could point at an unrelated file.
@@ -100,7 +131,7 @@ export function readWork(root, slug) {
   const state = readJson(workDir(root, slug, 'state.json'), null);
   if (!state) throw new LosError('unknown_work', `Entrega ${slug} não encontrada.`, 'los status');
   if (state.schema_version !== SCHEMA_VERSION) {
-    throw new LosError('unsupported_schema', `Outra versão do Lendário OS gravou ${slug}.`, 'Confira a versão do plugin.');
+    throw new LosError('unsupported_schema', `Outra versão do LendárioOS gravou ${slug}.`, 'Confira a versão do plugin.');
   }
   const ids = new Set();
   const valid_tickets = Array.isArray(state.tickets) && state.tickets.every((ticket, index) => {

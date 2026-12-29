@@ -1,4 +1,4 @@
-# Lendário OS
+# LendárioOS
 
 **MHTE: Minimal Harness Thin for Entrepreneurs.** A sua software house, sem você ser técnico.
 
@@ -6,7 +6,7 @@ Consulte **Origem** em `doc/index.html`, `los provenance ARQUIVO` ou `los proven
 
 Planeje, implemente e revise uma mudança de software com testes ligados à versão do código. O plugin precisa de Git e Node.js 20.12 ou superior. O Company Brain é opcional.
 
-Mesmo com o perfil vazio, `los heuristics context` entrega critérios do produto. Se uma proteção bloquear trabalho legítimo, a primeira hipótese é adaptar a operação sob controle da equipe. Uma autorização específica continua necessária quando a ação exigir. O assistente da sessão faz esse julgamento. O Lendário OS dispensa modelo local e importação de um perfil.
+Mesmo com o perfil vazio, `los heuristics context` entrega critérios do produto. Se uma proteção bloquear trabalho legítimo, a primeira hipótese é adaptar a operação sob controle da equipe. Uma autorização específica continua necessária quando a ação exigir. O assistente da sessão faz esse julgamento. O LendárioOS dispensa modelo local e importação de um perfil.
 
 No ciclo de TDD, duas revisões distintas que ainda falham na mesma asserção acionam `reconsider` em `verify`. O aviso indica `los-debug` e mantém a prova pendente.
 
@@ -20,7 +20,7 @@ Para instalar a versão do GitHub em todos os projetos do seu perfil, use este c
 /plugin install lendario-os --marketplace educacional-lendario/plugin-lendario-os
 ```
 
-Num projeto de confiança, peça “Use o Lendário OS para preparar este projeto” e confira os comandos de teste. No Codex, revise os hooks em `/hooks`. Abra uma nova sessão para que o aviso de início oriente a escolha da skill. Depois, descreva a mudança ou peça para retomar a entrega. Para iniciar explicitamente, use `/lendario-os:los` no Claude Code ou `$lendario-os:los` no Codex.
+Num projeto de confiança, peça “Use o LendárioOS para preparar este projeto” e confira os comandos de teste. No Codex, revise os hooks em `/hooks`. Abra uma nova sessão para que o aviso de início oriente a escolha da skill. Depois, descreva a mudança ou peça para retomar a entrega. Para iniciar explicitamente, use `/lendario-os:los` no Claude Code ou `$lendario-os:los` no Codex.
 
 As entregas ficam em `.lendario-os/` no projeto. O único aviso automático resume o trabalho ao abrir uma sessão. As preferências aprovadas ficam no perfil do usuário. Revise os dados antes de compartilhá-los.
 

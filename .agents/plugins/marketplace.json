@@ -1,6 +1,6 @@
 {
   "name": "lendario-os",
-  "interface": { "displayName": "Lendário OS" },
+  "interface": { "displayName": "LendárioOS" },
   "plugins": [
     {
       "name": "lendario-os",

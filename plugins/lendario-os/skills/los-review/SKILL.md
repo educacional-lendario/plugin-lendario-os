@@ -24,7 +24,7 @@ For quick work, one reviewer can take both. If the host has no subagents, ask th
 
 For a changed user journey, ask the spec reviewer to [replay the risky interaction](../los-design/references/validation.md). Check the actual effect and recovery even when the final screen looks correct.
 
-Compare the affected sections of `docs/product.md`, `docs/architecture.md` and `docs/design.md` against the code. If architecture documentation or its map is part of the change, run `los research architecture --check` for the native map. Replay a changed path, verify both sides of the comparison against source and flag proposals presented as implemented. Keep review read-only.
+If architecture documentation is part of the change, run `los research architecture --check` for the native map. Replay a changed path, verify both sides of the comparison against source and flag proposals presented as implemented. Keep review read-only.
 
 ## 3. Judge the findings
 

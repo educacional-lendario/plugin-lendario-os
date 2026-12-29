@@ -17,7 +17,7 @@ const VALID_LOS_SKILLS = new Set(
   readdirSync(LOS_SKILL_DIR, { withFileTypes: true }).filter(e => e.isDirectory()).map(e => e.name),
 );
 
-const INTERFERENCE_REASONS = ['replaced', 'session_hook', 'duplicate_version', 'overlaps_los'];
+const INTERFERENCE_REASONS = ['replaced', 'session_hook', 'duplicate_version', 'overlaps_eos'];
 const COMPLEXITY_REASONS = ['disabled_installed', 'unused', 'broken', 'tool_not_installed', 'leftover', 'outdated_copy'];
 const HOOK_EVENTS = new Set(['SessionStart', 'UserPromptSubmit', 'PreInvocation', 'PreToolUse', 'PostToolUse']);
 const CODEX_FACTORY_MARKETS = new Set(['openai-bundled', 'openai-primary-runtime', 'openai-curated', 'openai-curated-remote']);
@@ -379,7 +379,7 @@ function scan_codex_jsonl_stream(filePath, rgExe = null) {
   return [...found];
 }
 
-function read_usage_and_projects(home, losHome, nowMs, env = process.env) {
+function read_usage_and_projects(home, eosHome, nowMs, env = process.env) {
   const claudeJson = readJson(path.join(home, '.claude.json'), {});
   const skillUsageRaw = claudeJson?.skillUsage && typeof claudeJson.skillUsage === 'object' ? claudeJson.skillUsage : {};
   const projects = new Set(Object.keys(claudeJson?.projects || {}));
@@ -446,7 +446,7 @@ function read_usage_and_projects(home, losHome, nowMs, env = process.env) {
   const hasCodexSessions = codexSessionsDirs.some(d => existsSync(d));
   const cutoffMs = Number.isFinite(nowMs) ? nowMs - 120 * 86400_000 : 0;
 
-  const cachePath = losHome ? path.join(losHome, 'setup/codex-usage-cache.json') : null;
+  const cachePath = eosHome ? path.join(eosHome, 'setup/codex-usage-cache.json') : null;
   const prevCache = cachePath ? readJson(cachePath, { version: 1, files: {} }) : { version: 1, files: {} };
   const prevFiles = prevCache?.version === 1 && prevCache?.files && typeof prevCache.files === 'object' ? prevCache.files : {};
   const nextCacheFiles = {};
@@ -770,7 +770,7 @@ function parse_judgments(rawJudgments) {
 
 export function build_cleanup_plan(root, { env = process.env, rawJudgments = [], nowOverride = null } = {}) {
   const home = env.HOME || homedir();
-  const losHome = env.LOS_HOME || path.join(home, '.lendario-os');
+  const eosHome = env.LOS_HOME || path.join(home, '.lendario-os');
   const nowMs = Date.parse(nowOverride || env.LOS_SETUP_NOW || new Date().toISOString());
   const installedTools = detect_installed_tools(env, home);
   const {
@@ -781,7 +781,7 @@ export function build_cleanup_plan(root, { env = process.env, rawJudgments = [],
     hasCodexSessions,
     projects,
     codexParsed,
-  } = read_usage_and_projects(home, losHome, nowMs, env);
+  } = read_usage_and_projects(home, eosHome, nowMs, env);
   if (root && existsSync(root) && path.resolve(root) !== path.resolve(home) && !projects.includes(root)) {
     projects.push(root);
   }
@@ -833,9 +833,9 @@ export function build_cleanup_plan(root, { env = process.env, rawJudgments = [],
     installedClaudeDataNames.add(`${mktName}-${plugName}`);
     activeMarketplacesClaude.add(mktName);
     const isFactory = mktName === 'builtin' || p.scope === 'builtin';
-    const isLos = plugName === 'lendario-os';
+    const isEos = plugName === 'lendario-os';
     const isComplement = plugName === 'contexto-300k';
-    const isProtected = isFactory || isLos || isComplement;
+    const isProtected = isFactory || isEos || isComplement;
     const isSynced = mktName === 'synced' || p.scope === 'synced';
     const cacheGuess = p.installPath || (() => {
       const base = path.join(home, '.claude/plugins/cache', mktName, plugName);
@@ -894,14 +894,14 @@ export function build_cleanup_plan(root, { env = process.env, rawJudgments = [],
       synced: isSynced,
       protected: isProtected,
       is_factory: isFactory,
-      is_los: isLos,
+      is_eos: isEos,
       size_bytes: stats.size + (existsSync(dataDir) ? dir_stats(dataDir).size : 0),
       installed_ms: installedMs,
       installed_at: iso_day(installedMs),
       origin: isFactory
         ? { kind: 'factory', third_party: false, source: 'Fábrica do Claude Code', evidence: 'Embutido na própria ferramenta (@builtin).' }
-        : isLos
-          ? { kind: 'los', third_party: false, source: 'Lendário OS', evidence: 'Plugin principal do Lendário OS.' }
+        : isEos
+          ? { kind: 'los', third_party: false, source: 'LendárioOS', evidence: 'Plugin principal do LendárioOS.' }
           : {
             kind: 'marketplace',
             third_party: !isComplement,
@@ -1003,7 +1003,7 @@ export function build_cleanup_plan(root, { env = process.env, rawJudgments = [],
               description: `Cache residual do plugin removido ${e2.name}.`,
               accompanying: [],
               compatible_skills_leaving: [],
-              action: inUse ? 'Em uso por sessão aberta: sai quando as sessões fecharem.' : 'Mover cache residual para o backup datado do Lendário OS.',
+              action: inUse ? 'Em uso por sessão aberta: sai quando as sessões fecharem.' : 'Mover cache residual para o backup datado do LendárioOS.',
               restore_hint: 'los setup restore <backup>',
             });
           }
@@ -1039,7 +1039,7 @@ export function build_cleanup_plan(root, { env = process.env, rawJudgments = [],
             description: `Dados residuais em disco do plugin removido ${e1.name}.`,
             accompanying: [],
             compatible_skills_leaving: [],
-            action: inUse ? 'Em uso por sessão aberta: sai quando as sessões fecharem.' : 'Mover pasta residual para o backup datado do Lendário OS.',
+            action: inUse ? 'Em uso por sessão aberta: sai quando as sessões fecharem.' : 'Mover pasta residual para o backup datado do LendárioOS.',
             restore_hint: 'los setup restore <backup>',
           });
         }
@@ -1055,9 +1055,9 @@ export function build_cleanup_plan(root, { env = process.env, rawJudgments = [],
     installedCodexKeys.add(`${plugName}-${mktName}`);
     activeMarketplacesCodex.add(mktName);
     const isFactory = CODEX_FACTORY_MARKETS.has(mktName);
-    const isLos = plugName === 'lendario-os';
+    const isEos = plugName === 'lendario-os';
     const isComplement = plugName === 'contexto-300k';
-    const isProtected = isFactory || isLos || isComplement;
+    const isProtected = isFactory || isEos || isComplement;
     const cacheBase = path.join(home, '.codex/plugins/cache', mktName, plugName);
     const latestDir = safe_entries(cacheBase).filter(e => e.isDirectory()).map(e => path.join(cacheBase, e.name)).at(-1) || null;
     const codexDataPrimary = path.join(home, '.codex/plugins/data', `${plugName}-${mktName}`);
@@ -1087,14 +1087,14 @@ export function build_cleanup_plan(root, { env = process.env, rawJudgments = [],
       enabled: plg.enabled !== false,
       protected: isProtected,
       is_factory: isFactory,
-      is_los: isLos,
+      is_eos: isEos,
       size_bytes: st.size + (codexDataDir ? dir_stats(codexDataDir).size : 0),
       installed_ms: st.birth,
       installed_at: iso_day(st.birth),
       origin: isFactory
         ? { kind: 'factory', third_party: false, source: 'Fábrica do Codex', evidence: `Catálogo interno ${mktName}.` }
-        : isLos
-          ? { kind: 'los', third_party: false, source: 'Lendário OS', evidence: 'Plugin principal do Lendário OS.' }
+        : isEos
+          ? { kind: 'los', third_party: false, source: 'LendárioOS', evidence: 'Plugin principal do LendárioOS.' }
           : {
             kind: 'marketplace',
             third_party: !isComplement,
@@ -1213,7 +1213,7 @@ export function build_cleanup_plan(root, { env = process.env, rawJudgments = [],
           description: `Cache residual em ~/.codex/plugins/cache/${mktEntry.name}/${plugEntry.name}.`,
           accompanying: [],
           compatible_skills_leaving: [],
-          action: inUse ? 'Em uso por sessão aberta: sai quando as sessões fecharem.' : 'Mover cache residual para o backup datado do Lendário OS.',
+          action: inUse ? 'Em uso por sessão aberta: sai quando as sessões fecharem.' : 'Mover cache residual para o backup datado do LendárioOS.',
           restore_hint: 'los setup restore <backup>',
         });
       }
@@ -1252,7 +1252,7 @@ export function build_cleanup_plan(root, { env = process.env, rawJudgments = [],
         description: `Dados residuais em ~/.codex/plugins/data/${e.name}.`,
         accompanying: [],
         compatible_skills_leaving: [],
-        action: inUse ? 'Em uso por sessão aberta: sai quando as sessões fecharem.' : 'Mover dados residuais para o backup datado do Lendário OS.',
+        action: inUse ? 'Em uso por sessão aberta: sai quando as sessões fecharem.' : 'Mover dados residuais para o backup datado do LendárioOS.',
         restore_hint: 'los setup restore <backup>',
       });
     }
@@ -1271,7 +1271,7 @@ export function build_cleanup_plan(root, { env = process.env, rawJudgments = [],
 
   for (const p of agyMap.values()) {
     const pdir = p.path || path.join(agyPluginsDir, p.name);
-    const isLos = p.name === 'lendario-os';
+    const isEos = p.name === 'lendario-os';
     const inspected = inspect_plugin_dir(pdir);
     const st = existsSync(pdir) ? dir_stats(pdir) : { size: 512, birth: 0 };
     items.push({
@@ -1291,14 +1291,14 @@ export function build_cleanup_plan(root, { env = process.env, rawJudgments = [],
       project: null,
       project_warning: null,
       enabled: p.enabled !== false,
-      protected: isLos,
+      protected: isEos,
       is_factory: false,
-      is_los: isLos,
+      is_eos: isEos,
       size_bytes: st.size,
       installed_ms: st.birth,
       installed_at: iso_day(st.birth),
-      origin: isLos
-        ? { kind: 'los', third_party: false, source: 'Lendário OS', evidence: 'Plugin principal do Lendário OS no Antigravity.' }
+      origin: isEos
+        ? { kind: 'los', third_party: false, source: 'LendárioOS', evidence: 'Plugin principal do LendárioOS no Antigravity.' }
         : { kind: 'marketplace', third_party: true, collection: p.source || 'antigravity', source: `Loja ${p.source || 'Antigravity'}`, evidence: 'Instalado no Antigravity.' },
       usage: { measurable: false, count: null, last_used_at: null, label: 'sem registro' },
       bundled_skills: inspected.skills,
@@ -1344,7 +1344,7 @@ export function build_cleanup_plan(root, { env = process.env, rawJudgments = [],
         description: `Cópia arquivada de ${sk.name} fora das pastas ativas.`,
         accompanying: [],
         compatible_skills_leaving: [],
-        action: 'Mover pasta arquivada para o backup datado do Lendário OS.',
+        action: 'Mover pasta arquivada para o backup datado do LendárioOS.',
         restore_hint: 'los setup restore <backup>',
       });
     }
@@ -1428,12 +1428,12 @@ export function build_cleanup_plan(root, { env = process.env, rawJudgments = [],
             description: `Atalho para ${entry.name} em ferramenta ausente (${loc.tool}).`,
             accompanying: [],
             compatible_skills_leaving: [],
-            action: 'Mover atalho para o backup datado do Lendário OS.',
+            action: 'Mover atalho para o backup datado do LendárioOS.',
             restore_hint: 'los setup restore <backup>',
           });
           continue;
         }
-        // Lendário OS symlinks in Cursor/OpenCode/Gemini are protected
+        // LendárioOS symlinks in Cursor/OpenCode/Gemini are protected
         if (VALID_LOS_SKILLS.has(entry.name) && /lendario-os/.test(targetReal)) {
           validSymlinks.push({ linkPath: full, targetReal, tool: loc.tool, name: entry.name, disabled: loc.disabled, los: true });
           continue;
@@ -1507,7 +1507,7 @@ export function build_cleanup_plan(root, { env = process.env, rawJudgments = [],
       description: `Atalho simbólico quebrado em ${relHome(br.full)}.`,
       accompanying: [],
       compatible_skills_leaving: [],
-      action: 'Mover atalho quebrado para o backup datado do Lendário OS.',
+      action: 'Mover atalho quebrado para o backup datado do LendárioOS.',
       restore_hint: 'los setup restore <backup>',
     });
   }
@@ -1517,7 +1517,7 @@ export function build_cleanup_plan(root, { env = process.env, rawJudgments = [],
   if (losSymlinks.length) {
     items.push({
       id: 'skill:los:symlinks',
-      name: `Atalhos das skills do Lendário OS (${new Set(losSymlinks.map(s => s.name)).size})`,
+      name: `Atalhos das skills do LendárioOS (${new Set(losSymlinks.map(s => s.name)).size})`,
       raw_name: 'los',
       kind: 'skill',
       tool: 'shared',
@@ -1528,18 +1528,18 @@ export function build_cleanup_plan(root, { env = process.env, rawJudgments = [],
       project_warning: null,
       enabled: true,
       protected: true,
-      is_los: true,
+      is_eos: true,
       los_skill_count: new Set(losSymlinks.map(s => s.name)).size,
       size_bytes: losSymlinks.length * 64,
       installed_ms: 0,
       installed_at: null,
-      origin: { kind: 'los', third_party: false, source: 'Lendário OS', evidence: 'Atalhos oficiais para o catálogo instalado do Lendário OS.' },
+      origin: { kind: 'los', third_party: false, source: 'LendárioOS', evidence: 'Atalhos oficiais para o catálogo instalado do LendárioOS.' },
       usage: { measurable: false, count: null, last_used_at: null, label: 'ativo' },
-      description: 'Atalhos globais das skills do Lendário OS.',
+      description: 'Atalhos globais das skills do LendárioOS.',
       accompanying: [],
       compatible_skills_leaving: [],
       action: 'Mantido (protegido).',
-      restore_hint: 'Reinstalado pelo Lendário OS.',
+      restore_hint: 'Reinstalado pelo LendárioOS.',
     });
   }
 
@@ -1588,10 +1588,10 @@ export function build_cleanup_plan(root, { env = process.env, rawJudgments = [],
   const allActiveSkillRecords = [...realSkillsByKey.values()].filter(r => !r.disabled && !r.toolMissing);
   const allActiveSkillNames = new Set(allActiveSkillRecords.map(r => r.name));
   for (const [gkey, rec] of realSkillsByKey.entries()) {
-    const isLosSkill = VALID_LOS_SKILLS.has(rec.name);
+    const isEosSkill = VALID_LOS_SKILLS.has(rec.name);
     const lockEntry = skillLock[rec.name] || null;
-    const origin = isLosSkill
-      ? { kind: 'los', third_party: false, source: 'Lendário OS', evidence: 'Skill nativa do Lendário OS.' }
+    const origin = isEosSkill
+      ? { kind: 'los', third_party: false, source: 'LendárioOS', evidence: 'Skill nativa do LendárioOS.' }
       : classify_skill_origin(rec.name, rec.contentHash, lockEntry, null);
 
     const lockMs = lockEntry?.installedAt ? Date.parse(lockEntry.installedAt) : 0;
@@ -1693,8 +1693,8 @@ export function build_cleanup_plan(root, { env = process.env, rawJudgments = [],
       project: null,
       project_warning: null,
       enabled: !rec.disabled,
-      protected: isLosSkill,
-      is_los: isLosSkill,
+      protected: isEosSkill,
+      is_eos: isEosSkill,
       tool_missing: rec.toolMissing,
       is_outdated_copy: hasNewerCopy,
       content_hash: rec.contentHash,
@@ -1716,7 +1716,7 @@ export function build_cleanup_plan(root, { env = process.env, rawJudgments = [],
       description: rec.description,
       accompanying,
       compatible_skills_leaving: [],
-      action: 'Mover pasta(s), atalhos dependentes e registro do instalador para o backup datado do Lendário OS.',
+      action: 'Mover pasta(s), atalhos dependentes e registro do instalador para o backup datado do LendárioOS.',
       restore_hint: 'los setup restore <backup>',
     });
   }
@@ -1838,7 +1838,7 @@ export function build_cleanup_plan(root, { env = process.env, rawJudgments = [],
       description: rec.description,
       accompanying: [],
       compatible_skills_leaving: [],
-      action: 'Mover arquivo(s) do agente para o backup datado do Lendário OS.',
+      action: 'Mover arquivo(s) do agente para o backup datado do LendárioOS.',
       restore_hint: 'los setup restore <backup>',
     });
   }
@@ -1889,10 +1889,10 @@ export function build_cleanup_plan(root, { env = process.env, rawJudgments = [],
     const target = byId.get(j?.id);
     if (!target) throw new LosError('invalid_judgment', `Item desconhecido em --judge: ${j?.id || '(vazio)'}.`);
     if (target.protected || !target.origin?.third_party) {
-      throw new LosError('invalid_judgment', `Avaliação overlaps_los só é permitida em itens de terceiros (${target.name}).`);
+      throw new LosError('invalid_judgment', `Avaliação overlaps_eos só é permitida em itens de terceiros (${target.name}).`);
     }
     if (!VALID_LOS_SKILLS.has(j?.los_skill)) {
-      throw new LosError('invalid_judgment', `Skill do Lendário OS inválida em --judge: ${j?.los_skill}.`);
+      throw new LosError('invalid_judgment', `Skill do LendárioOS inválida em --judge: ${j?.los_skill}.`);
     }
     const quote = String(j?.quote || '').trim();
     if (!quote || !String(target.description || '').includes(quote)) {
@@ -1905,10 +1905,10 @@ export function build_cleanup_plan(root, { env = process.env, rawJudgments = [],
   for (const item of items) {
     if (item.protected) {
       item.verdict = 'compatible';
-      item.reason = item.is_los ? 'lendario_os' : item.is_factory ? 'factory' : 'in_use';
+      item.reason = item.is_eos ? 'lendario_os' : item.is_factory ? 'factory' : 'in_use';
       item.additional_reasons = [];
-      item.justification = item.is_los
-        ? 'Parte do Lendário OS (protegido).'
+      item.justification = item.is_eos
+        ? 'Parte do LendárioOS (protegido).'
         : item.is_factory
           ? 'Componente de fábrica da própria ferramenta (protegido).'
           : 'Plugin complementar protegido pela configuração.';
@@ -1943,8 +1943,8 @@ export function build_cleanup_plan(root, { env = process.env, rawJudgments = [],
           verdict: 'interference',
           reason: 'replaced',
           text: replacedBundled.length
-            ? `Contém skills substituídas pelo Lendário OS (${replacedBundled.slice(0, 6).join(', ')}). Evidência: ${item.origin.evidence}`
-            : `Coleção mattpocock/skills substituída pelo Lendário OS. Evidência: ${item.origin.evidence}`,
+            ? `Contém skills substituídas pelo LendárioOS (${replacedBundled.slice(0, 6).join(', ')}). Evidência: ${item.origin.evidence}`
+            : `Coleção mattpocock/skills substituída pelo LendárioOS. Evidência: ${item.origin.evidence}`,
         });
       }
       if (item.has_session_hook && item.origin?.third_party) {
@@ -1966,7 +1966,7 @@ export function build_cleanup_plan(root, { env = process.env, rawJudgments = [],
       const j = judgmentById.get(item.id);
       applicable.push({
         verdict: 'interference',
-        reason: 'overlaps_los',
+        reason: 'overlaps_eos',
         agent: true,
         text: `Avaliação do agente: faz o mesmo trabalho de ${j.los_skill} (trecho da descrição: "${j.quote}").`,
       });
@@ -2275,7 +2275,7 @@ export function build_cleanup_plan(root, { env = process.env, rawJudgments = [],
   const agRemoved = globalAgents.filter(a => a.verdict !== 'compatible').length + pluginAgentsRemoved;
   const agAfter = agBefore - agRemoved;
 
-  const looseUserSkills = items.filter(i => i.kind === 'skill' && !i.is_factory && !i.is_los);
+  const looseUserSkills = items.filter(i => i.kind === 'skill' && !i.is_factory && !i.is_eos);
   const pluginSkillsRemoved = userPlugins.filter(p => p.verdict !== 'compatible').reduce((s, p) => s + (p.bundled_skills?.length || 0), 0);
   const pluginSkillsKept = userPlugins.filter(p => p.verdict === 'compatible').reduce((s, p) => s + (p.bundled_skills?.length || 0), 0);
   const skLooseBefore = looseUserSkills.length;
@@ -2366,7 +2366,7 @@ export function build_cleanup_plan(root, { env = process.env, rawJudgments = [],
 
   return {
     home,
-    losHome,
+    eosHome,
     plan_code,
     counts,
     sizes,
@@ -2382,8 +2382,8 @@ export function build_cleanup_plan(root, { env = process.env, rawJudgments = [],
 }
 
 function write_report_and_state(plan, { executed = false } = {}) {
-  const reportDir = path.join(plan.losHome, 'reports');
-  const setupDir = path.join(plan.losHome, 'setup');
+  const reportDir = path.join(plan.eosHome, 'reports');
+  const setupDir = path.join(plan.eosHome, 'setup');
   mkdirSync(reportDir, { recursive: true, mode: 0o700 });
   mkdirSync(setupDir, { recursive: true, mode: 0o700 });
   const reportFile = path.join(reportDir, 'cleanup.html');
@@ -2418,15 +2418,15 @@ export function preview_cleanup(root, { env = process.env, rawJudgments = [], no
 
 export function decline_cleanup(root, planCode, { env = process.env, nowOverride = null } = {}) {
   if (!planCode) throw new LosError('invalid_arguments', 'Informe o código do plano em --decline <código>.');
-  const losHome = env.LOS_HOME || path.join(env.HOME || homedir(), '.lendario-os');
-  mkdirSync(path.join(losHome, 'setup'), { recursive: true, mode: 0o700 });
-  return with_lock(path.join(losHome, 'setup/cleanup.lock'), () => {
-    const lastPreview = readJson(path.join(losHome, 'setup/cleanup-last-preview.json'), {});
+  const eosHome = env.LOS_HOME || path.join(env.HOME || homedir(), '.lendario-os');
+  mkdirSync(path.join(eosHome, 'setup'), { recursive: true, mode: 0o700 });
+  return with_lock(path.join(eosHome, 'setup/cleanup.lock'), () => {
+    const lastPreview = readJson(path.join(eosHome, 'setup/cleanup-last-preview.json'), {});
     const plan = build_cleanup_plan(root, { env, rawJudgments: lastPreview.judgments || [], nowOverride });
     if (plan.plan_code !== planCode) {
       throw new LosError('plan_changed', 'O conjunto de itens mudou desde a prévia. Rode los setup cleanup --dry-run novamente.');
     }
-    const file = path.join(losHome, 'setup/cleanup-declined.json');
+    const file = path.join(eosHome, 'setup/cleanup-declined.json');
     writeJson(file, { plan_code: planCode, declined_at: new Date().toISOString() }, 0o600);
     return { status: 'declined', plan_code: planCode, declined_file: file };
   });
@@ -2498,11 +2498,11 @@ export function execute_cleanup(root, {
 } = {}) {
   if (!planCode) throw new LosError('invalid_arguments', 'Informe --confirm <código-do-plano>.');
   const home = env.HOME || homedir();
-  const losHome = env.LOS_HOME || path.join(home, '.lendario-os');
-  mkdirSync(path.join(losHome, 'setup'), { recursive: true, mode: 0o700 });
+  const eosHome = env.LOS_HOME || path.join(home, '.lendario-os');
+  mkdirSync(path.join(eosHome, 'setup'), { recursive: true, mode: 0o700 });
 
-  return with_lock(path.join(losHome, 'setup/cleanup.lock'), () => {
-  const lastPreview = readJson(path.join(losHome, 'setup/cleanup-last-preview.json'), {});
+  return with_lock(path.join(eosHome, 'setup/cleanup.lock'), () => {
+  const lastPreview = readJson(path.join(eosHome, 'setup/cleanup-last-preview.json'), {});
   const plan = build_cleanup_plan(root, { env, rawJudgments: lastPreview.judgments || [], nowOverride });
 
   if (plan.plan_code !== planCode) {
@@ -2549,7 +2549,7 @@ export function execute_cleanup(root, {
 
   const stamp = new Date().toISOString().replace(/[:.]/g, '-');
   const backupId = `cleanup-${stamp}`;
-  const backupRoot = path.join(losHome, 'backups', backupId);
+  const backupRoot = path.join(eosHome, 'backups', backupId);
   mkdirSync(backupRoot, { recursive: true, mode: 0o700 });
 
   const manifestItems = [];
@@ -2786,7 +2786,7 @@ export function execute_cleanup(root, {
 
   // Persist user-approved --except rules so los doctor does not re-warn on kept-by-request items (R26)
   if (keptByRequest.length > 0) {
-    const excFile = path.join(losHome, 'setup/cleanup-exceptions.json');
+    const excFile = path.join(eosHome, 'setup/cleanup-exceptions.json');
     const prevExc = readJson(excFile, { tokens: [], item_ids: [] });
     const nextTokens = [...new Set([...(prevExc.tokens || []), ...(exceptions || [])])];
     const nextIds = [...new Set([...(prevExc.item_ids || []), ...keptByRequest.map(k => k.id)])];
@@ -2855,11 +2855,11 @@ export function restore_cleanup(root, backupId, { env = process.env } = {}) {
     throw new LosError('unknown_backup', `Identificador de backup inválido: ${backupId}.`);
   }
   const home = env.HOME || homedir();
-  const losHome = env.LOS_HOME || path.join(home, '.lendario-os');
-  mkdirSync(path.join(losHome, 'setup'), { recursive: true, mode: 0o700 });
+  const eosHome = env.LOS_HOME || path.join(home, '.lendario-os');
+  mkdirSync(path.join(eosHome, 'setup'), { recursive: true, mode: 0o700 });
 
-  return with_lock(path.join(losHome, 'setup/cleanup.lock'), () => {
-    const backupRoot = path.join(losHome, 'backups', backupId);
+  return with_lock(path.join(eosHome, 'setup/cleanup.lock'), () => {
+    const backupRoot = path.join(eosHome, 'backups', backupId);
     const manifestPath = path.join(backupRoot, 'manifest.json');
     if (!existsSync(manifestPath)) {
       throw new LosError('unknown_backup', `Backup desconhecido: ${backupId}.`);
@@ -2923,10 +2923,10 @@ export function restore_cleanup(root, backupId, { env = process.env } = {}) {
 
 export function cleanup_doctor_check(root, { env = process.env } = {}) {
   const home = env.HOME || homedir();
-  const losHome = env.LOS_HOME || path.join(home, '.lendario-os');
-  const lastPreview = readJson(path.join(losHome, 'setup/cleanup-last-preview.json'), {});
-  const declined = readJson(path.join(losHome, 'setup/cleanup-declined.json'), null);
-  const exc = readJson(path.join(losHome, 'setup/cleanup-exceptions.json'), { tokens: [], item_ids: [] });
+  const eosHome = env.LOS_HOME || path.join(home, '.lendario-os');
+  const lastPreview = readJson(path.join(eosHome, 'setup/cleanup-last-preview.json'), {});
+  const declined = readJson(path.join(eosHome, 'setup/cleanup-declined.json'), null);
+  const exc = readJson(path.join(eosHome, 'setup/cleanup-exceptions.json'), { tokens: [], item_ids: [] });
   const excTokens = new Set(exc.tokens || []);
   const excIds = new Set(exc.item_ids || []);
   const plan = build_cleanup_plan(root, { env, rawJudgments: lastPreview.judgments || [] });

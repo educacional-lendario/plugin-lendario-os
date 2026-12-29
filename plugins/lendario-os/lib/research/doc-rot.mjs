@@ -1,82 +1,10 @@
-import { existsSync, lstatSync, readdirSync, readFileSync, readlinkSync, realpathSync, statSync } from 'node:fs';
+import { existsSync, lstatSync, readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { LosError } from '../git.mjs';
-import { projectConfigFile, project_path, record_artifact, sha256, write_atomic } from '../store.mjs';
+import { project_path, record_artifact, sha256, write_atomic } from '../store.mjs';
 import { semantic_audit } from './semantic.mjs';
 import { architecture } from './architecture.mjs';
 import { architecture_folder, load_catalog, refresh_views } from './views.mjs';
-
-export const PROJECT_DOCS = ['product.md','architecture.md','design.md'];
-
-/** Reads lines in order and tells which ones belong to a fenced block, its borders included. */
-function fence_reader() {
-  let fence;
-  return line => {
-    const [, mark, rest] = line.match(/^ {0,3}(`{3,}|~{3,})([^]*)$/) ?? [];
-    const inside = Boolean(fence);
-    // ```x``` opened and closed on one line is inline code.
-    if (!fence && mark && !(mark[0] === '`' && rest.includes('`'))) fence = mark;
-    else if (fence && mark?.startsWith(fence) && !rest.trim()) fence = null;
-    return inside || Boolean(fence);
-  };
-}
-
-/** The template marker counts only in prose: fenced blocks and inline code may quote it. */
-function has_marker(body) {
-  const fenced = fence_reader();
-  return body.split('\n').some(line => !fenced(line) && line.replace(/`+[^`]*`+/g,'').includes('[[fill:'));
-}
-
-/** Follows links to where a file is or would be: a shortcut may exist before its target. */
-function real_place(file, depth = 0) {
-  try { return realpathSync.native(file); }
-  catch {
-    const link = depth < 20 && lstatSync(file,{throwIfNoEntry:false})?.isSymbolicLink() && readlinkSync(file);
-    return link ? real_place(path.resolve(path.dirname(file),link),depth+1)
-      : path.join(real_place(path.dirname(file),depth),path.basename(file));
-  }
-}
-
-/** Lists what is wrong with the three documents of a prepared project. Reads only. */
-export function project_docs(root) {
-  if (!existsSync(projectConfigFile(root))) return [];
-  const list = dir => readdirSync(path.join(root,dir),{withFileTypes:true});
-  const top = list('.');
-  // The listing gives the real spelling, even where the file system ignores case.
-  const folders = top.filter(entry => /^docs?$/i.test(entry.name) &&
-    statSync(path.join(root,entry.name),{throwIfNoEntry:false})?.isDirectory()).map(entry => entry.name);
-  const files = [...top.map(entry => ({name:entry.name,entry})),
-    ...folders.flatMap(dir => list(dir).map(entry => ({name:dir+'/'+entry.name,entry})))];
-  // A link or a plain file named docs would hide the documents behind it.
-  const not_folder = top.find(entry => !entry.isDirectory() && entry.name.toLowerCase() === 'docs')?.name;
-  if (not_folder) return PROJECT_DOCS.map(name => ({code:'project_doc_misplaced',file:'docs/'+name,found:not_folder,
-    next:`Troque ${not_folder} por uma pasta comum docs, com o aceite da pessoa responsável, e deixe nela docs/${name}.`}));
-  // A linked document exists too, unless it is only a shortcut to the right file.
-  const is_document = ({name,entry},file) => (entry.isFile() || entry.isSymbolicLink()) &&
-    real_place(path.join(root,name)) !== path.join(real_place(root),file);
-  const wrong_folder = !folders.includes('docs') && folders.find(name => name.toLowerCase() === 'docs');
-  return PROJECT_DOCS.flatMap(name => {
-    const file = 'docs/'+name;
-    const same = files.filter(item => path.posix.basename(item.name).toLowerCase() === name);
-    const right = same.find(item => item.name === file);
-    const placed = right?.entry.isFile();
-    const others = same.filter(item => item !== right && is_document(item,file)).map(item => item.name);
-    const problems = others.map(found => ({code:'project_doc_misplaced',file,found,
-      next:placed ? `Una o conteúdo de ${found} a ${file} e retire a cópia, com o aceite da pessoa responsável.`
-        : `Mova ${found} para ${file}, com o aceite da pessoa responsável.`}));
-    if (!placed) {
-      if (problems.length) return problems;
-      if (right) return [{code:'project_doc_misplaced',file,found:file,next:`Troque ${file} por um arquivo comum com o conteúdo do documento.`}];
-      return [{code:'project_doc_missing',file,next:wrong_folder
-        ? `Renomeie a pasta ${wrong_folder} para docs, com o aceite da pessoa responsável. Depois execute los init e preencha ${file}.`
-        : `Execute los init e preencha ${file} com os fatos do projeto.`}];
-    }
-    const body = readFileSync(path.join(root,file),'utf8');
-    if (!body.trim()) problems.unshift({code:'project_doc_empty',file,next:`Preencha ${file} com os fatos do projeto.`});
-    else if (has_marker(body)) problems.unshift({code:'project_doc_unfilled',file,next:`Troque cada marcador de preenchimento em ${file} por um fato do projeto ou por uma dúvida em aberto.`});
-    return problems;
-  });
-}
 
 export function audit(root, args, parse) {
   const flag = { type:'boolean' };
@@ -127,9 +55,15 @@ export function audit(root, args, parse) {
       return;
     }
     const inputs = [{source:'previous://'+name,sha256:hash}];
-    const fenced = fence_reader();
+    let fence;
     const next = body.split('\n').map((line,i)=>{
-      if (fenced(line) || /^(?: {4}|\t)/.test(line)) return line;
+      const start = line.match(/^ {0,3}(`{3,}|~{3,})/);
+      if (start) {
+        if (!fence) fence=start[1];
+        else if (start[1].startsWith(fence)) fence=null;
+        return line;
+      }
+      if (fence || /^(?: {4}|\t)/.test(line)) return line;
       return line.replace(/`+[^`]*`+|\[([^\]\n]+)\]\(([^\s()?#]+)([?#][^\s()]*)?\)/g,(whole,label,link,suffix)=>{
         if (!link || /^(?:[a-z]+:|\/)/i.test(link) || link.includes('\\')) return whole;
         const target = path.posix.join(path.posix.dirname(name),link).replace(/\/$/,'');
@@ -164,7 +98,6 @@ export function audit(root, args, parse) {
   }
   for (const name of ['README.md','AGENTS.md','CONTRIBUTING.md']) if (file(name)) inspect(name);
   for (const dir of ['doc','docs']) if (lstatSync(resolve(dir),{throwIfNoEntry:false})?.isDirectory()) walk(dir);
-  findings.push(...project_docs(root));
   const semantic = values.semantic ? semantic_audit(root,documents,findings,values) : undefined;
   const ok = !findings.length && (!semantic || semantic.status === 'matched');
   return { audit:'doc_rot', ok, fixed, findings, fixable:findings.filter(row=>row.fix).length, semantic };

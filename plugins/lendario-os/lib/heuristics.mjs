@@ -671,7 +671,7 @@ export function heuristicsContext(root, task, { moment: requested_moment = null,
       status: 'empty',
       moment: moment || null,
       decision_rule: decision_rule(moment, false),
-      note: 'Nenhuma heurística ativa do usuário. O critério abaixo é do Lendário OS.',
+      note: 'Nenhuma heurística ativa do usuário. O critério abaixo é do LendárioOS.',
       items: [],
       tensions: [],
     };

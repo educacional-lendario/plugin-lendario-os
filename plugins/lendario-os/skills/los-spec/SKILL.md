@@ -11,7 +11,7 @@ description: Settle open requirements, challenge assumptions or get spec approva
 
 ## 1. Gather facts yourself
 
-Read the code, tests and decision records. Read `docs/product.md` and `docs/architecture.md`: this skill decides changes there, and the spec names the section. Check `los brain context "<situation>"` for company decisions and `los heuristics context "<situation>" --moment spec` for personal criteria.
+Read the code, tests and decision records. Check `los brain context "<situation>"` for company decisions and `los heuristics context "<situation>" --moment spec` for personal criteria.
 
 When a requirement depends on how an outside technology or a shipped product behaves, settle it with [los-research](../los-research/SKILL.md) and cite the source in the spec. For stored data, read the real tables with [los-data](../los-data/SKILL.md).
 
@@ -19,11 +19,11 @@ For business goals, identity or constraints, use `los brain brief`. Omitted reco
 
 Separate current behaviour from the requested rule. Test ambiguous terms with one example. Flag a misdiagnosed problem. Before adding structure, show a failing case and why extending the existing solution falls short.
 
-For an architecture analysis, map current and proposed workflows with [los-research](../los-research/SKILL.md) first.
+For an architecture analysis, use [los-research](../los-research/SKILL.md) to map the current and proposed workflows before settling the spec.
 
 ## 2. Settle the decisions
 
-If a choice changes navigation, hierarchy, scope of an action or recovery, settle it with [los-design](../los-design/SKILL.md). Bring back the chosen flow and its failure cases.
+If a choice changes navigation, hierarchy, scope of an action or recovery, use [los-design](../los-design/SKILL.md) before settling it. Bring the chosen flow and its failure cases back to this spec.
 
 **Ambiguous request, either route.** If two readings give different results and neither code, documents nor heuristics decide, ask and wait. Write no code before the answer. A clear request proceeds without a question.
 
@@ -42,7 +42,7 @@ For discussion alone, stop with the agreed decisions. For delivery, start or res
 - Write one observable rule per line as `R1: behaviour` on the full route. Give refusals and empty cases their own IDs. Keep IDs stable across edits. For open-ended examples, identify missing cases and exclusions.
 - For a measurable outcome, agree on the hypothesis, indicator, baseline, observation period and owner before implementation. Put the [measurement plan](../los-heuristics/references/outcomes.md) in the spec. Technical work can use regression evidence.
 - Respect explicit constraints. Record decisions, rejected options and reasons. Reconsider only when evidence or intent changes.
-- Agree on the public boundaries to test, most important behaviours first. Say in one line what each catches and misses. Reuse existing interfaces.
+- Agree on the public boundaries to test and the most important behaviours first. Give each boundary one line covering what it catches and misses. Reuse existing interfaces.
 - Describe behaviour and contracts, not file paths, which go stale.
 - For a quick route, a few lines are enough.
 
@@ -50,7 +50,7 @@ Then reread it as a stranger: what could be built two different ways? Fix that.
 
 ## 4. Get approval (full route)
 
-Show the outcome, requirements, decisions you made alone and risks. When the person approves, record their actual words:
+Show the outcome, the requirements, the decisions you made alone and the risks. When the person approves, record their actual words:
 
 ```
 los approve <slug> --by "<name>" --statement "<their words>"

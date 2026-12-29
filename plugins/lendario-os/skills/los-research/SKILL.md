@@ -1,6 +1,6 @@
 ---
 name: los-research
-description: Advanced analysis, validate a report, consult multiple models, resume research dossiers and verify citations. Compare libraries and APIs. Validate app ideas (JTBD, willingness to pay), reverse engineer apps or analyze codebase architecture, dependencies and workflows with interactive HTML DAGs and before/after diagrams.
+description: Advanced analysis, audit documentation for semantic doc-rot, validate a report, consult multiple models, resume research dossiers and verify citations. Compare libraries and APIs. Validate app ideas (JTBD, willingness to pay), reverse engineer apps or analyze codebase architecture, dependencies and workflows with interactive HTML DAGs and before/after diagrams.
 ---
 
 # Research
@@ -53,7 +53,7 @@ State the size in one line and proceed. Ask only when ambiguity leads to differe
 
 For `los-spec`, `los-plan` or `los-debug`, settle the deciding fact. Return confidence, source and gap. Resume the caller.
 
-Read `docs/architecture.md` as a claim to verify, and never create or edit it. Doc-rot and the text of project documents belong to [los-docs](../los-docs/SKILL.md).
+For doc-rot run `los audit --doc-rot --semantic`. Check behavior using [Documentation cleanup](references/html-report.md) in this session.
 
 ## Hand over
 

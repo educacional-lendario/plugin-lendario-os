@@ -1,8 +1,8 @@
-# Lendário OS (Plugin)
+# LendárioOS (Plugin)
 
 **MHTE: Minimal Harness Thin for Entrepreneurs.** A sua software house, sem você ser técnico.
 
-Este repositório contém o pacote oficial de distribuição do plugin **Lendário OS** (`v0.6.0`) para **Claude Code**, **Codex** e **Antigravity**.
+Este repositório contém o pacote oficial de distribuição do plugin **LendárioOS** (`v0.6.0`) para **Claude Code**, **Codex** e **Antigravity**.
 
 ## Requisitos
 
@@ -40,7 +40,7 @@ codex plugin marketplace add educacional-lendario/plugin-lendario-os
 codex plugin add lendario-os@lendario-os
 ```
 
-No Codex, abra `/hooks` e revise `los.mjs brief` e `los.mjs architecture-hook` antes de autorizar os eventos do Lendário OS.
+No Codex, abra `/hooks` e revise `los.mjs brief` e `los.mjs architecture-hook` antes de autorizar os eventos do LendárioOS.
 
 ### Antigravity
 
@@ -60,7 +60,7 @@ Em um projeto Git de confiança, prepare o repositório com:
 
 - Claude Code: `/lendario-os:los-setup`
 - Codex: `$lendario-os:los-setup`
-- Antigravity: peça “Use o Lendário OS para preparar este projeto”
+- Antigravity: peça “Use o LendárioOS para preparar este projeto”
 
 Depois, para iniciar ou retomar uma entrega, use `/lendario-os:los` (Claude Code), `$lendario-os:los` (Codex) ou descreva a mudança diretamente.
 

@@ -27,9 +27,9 @@ Choose expected results independently of the code. Exercise the real path. Keep 
 
 For a changed interaction, follow the [design checks](../los-design/references/validation.md) that match the claim. Observe the effect on the intended items and the recovery path.
 
-Where a test makes no sense (copy, styling, configuration), run the thing and look at it.
+Where a test makes no sense (copy, styling, configuration), prove the result by running the thing and looking at it.
 
-If the change makes a `docs/` section untrue, update it in the same ticket. Stay within the ticket. For repeated failures, trace the shared cause across callers, fix it within scope and test affected paths. Report unrelated findings separately. If the spec turns out to be wrong, stop that ticket, return to `los-spec`, and get the change approved.
+Stay within the ticket. For repeated failures, trace the shared cause across callers, fix it within scope and test affected paths. Report unrelated findings separately. If the spec turns out to be wrong, stop that ticket, return to `los-spec`, and get the change approved.
 
 For a migration, access policy or query, follow [los-data](../los-data/SKILL.md). It rehearses the change before anything is written.
 
@@ -44,11 +44,11 @@ los ticket done <slug> 01
 
 For full work, pass one declared `--case` per run, including red and green. With `node --test --test-reporter=tap` the exact top-level name must pass. For other runners show which assertion ran. For an agreed human check use `los verify <slug> --ticket 01 --case R2 --by "<observer>" --observed "<actual result>" --code <hash>`. This also runs the project checks. Use the actual observer and revision. Never invent acceptance.
 
-Commands are stored in the record, so keep secrets in environment variables. If the person asked for commits, commit each finished ticket by project convention.
+Commands are stored in the record, so keep secrets in environment variables. Commit each finished ticket with the project's commit convention if the person asked for commits.
 
 ## Running tickets in parallel
 
-Parallelize only independent ready tickets when the host supports subagents and the project permits isolated worktrees. Give each worker the spec and ticket paths. Workers leave the shared record to the coordinator. Integrate authorized changes one result at a time, verify each in the target checkout and then close its ticket.
+Use parallel work only for independent ready tickets when the host supports subagents and the project permits isolated worktrees. Give each worker the spec and ticket paths. Workers leave the shared record to the coordinator. Integrate authorized changes one result at a time, verify each in the target checkout and then close its ticket.
 
 ## Before review
 

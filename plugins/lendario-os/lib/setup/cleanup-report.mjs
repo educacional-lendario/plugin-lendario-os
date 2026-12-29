@@ -24,10 +24,10 @@ const VERDICT_LABEL = {
 };
 
 export const REASON_LABEL = {
-  replaced: 'substituído pelo Lendário OS',
+  replaced: 'substituído pelo LendárioOS',
   session_hook: 'script em toda sessão',
   duplicate_version: 'versão duplicada',
-  overlaps_los: 'sobrepõe skill do Lendário OS',
+  overlaps_eos: 'sobrepõe skill do LendárioOS',
   disabled_installed: 'desligado mas instalado',
   unused: 'sem uso dentro do prazo',
   broken: 'quebrado ou órfão',
@@ -37,7 +37,7 @@ export const REASON_LABEL = {
   in_use: 'em uso recente',
   recent: 'instalado há pouco tempo',
   no_usage_record: 'sem registro de uso',
-  lendario_os: 'parte do Lendário OS',
+  lendario_os: 'parte do LendárioOS',
   modified_by_user: 'alterado pela pessoa',
   origin_unproven: 'origem não comprovada',
   factory: 'de fábrica da ferramenta',
@@ -55,7 +55,7 @@ const TOOL_LABEL = {
 };
 
 const GROUP_META = [
-  ['interference', 'Interferência com o Lendário OS'],
+  ['interference', 'Interferência com o LendárioOS'],
   ['plugins', 'Plugins e lojas'],
   ['skills', 'Skills e agentes'],
   ['links', 'Atalhos, registros e sobras'],
@@ -584,7 +584,7 @@ export function render_cleanup_html(plan) {
         sharedOut.push([s,(SKP[s]||[]).join(', ')]);
       }
     });
-    var lines=['Confirmação única da limpa do Lendário OS','Código do plano: '+PLAN,''];
+    var lines=['Confirmação única da limpa do LendárioOS','Código do plano: '+PLAN,''];
     var args=['los setup cleanup --confirm '+PLAN];
     rem.forEach(function(u){args.push('--include '+u.id)});
     lines.push('Comando pronto: '+args.join(' '),'');
@@ -685,7 +685,7 @@ export function render_cleanup_html(plan) {
 <h2>O que é incompatível, o tamanho por veredito e o que fica</h2>
 <p class="intro">Cada item recebeu um único veredito. Quando mais de um motivo se aplica, prevalece o de interferência e os demais aparecem registrados na linha.</p>
 <div class="grid three">
-<article class="cell bad"><span class="badge risk-p1">Interferência</span><h3>${fmt_num(counts.interference)} itens (${esc(format_bytes(sizes.interference))})</h3><p>Substituídos pelo Lendário OS, com script em toda sessão, em versão duplicada ou com sobreposição comprovada.</p></article>
+<article class="cell bad"><span class="badge risk-p1">Interferência</span><h3>${fmt_num(counts.interference)} itens (${esc(format_bytes(sizes.interference))})</h3><p>Substituídos pelo LendárioOS, com script em toda sessão, em versão duplicada ou com sobreposição comprovada.</p></article>
 <article class="cell warn"><span class="badge risk-p2">Complexidade desnecessária</span><h3>${fmt_num(counts.unnecessary_complexity)} itens (${esc(format_bytes(sizes.unnecessary_complexity))})</h3><p>Desligados mas instalados, sem uso no prazo, quebrados, de ferramentas ausentes, sobras ou cópias antigas.</p></article>
 <article class="cell green"><span class="badge ok">Compatível</span><h3>${fmt_num(counts.compatible)} itens (${esc(format_bytes(sizes.compatible))})</h3><p>Explicados um a um em ${kept_units.length} ${kept_units.length === 1 ? 'linha' : 'linhas'}, com escopo, uso medido e opção de incluir na limpa.</p><a href="#ficou">Ver o que fica →</a></article>
 </div></section>
@@ -743,7 +743,7 @@ ${keptGroupsHtml}
 <h2>O que depende da sua conta ou de sessões abertas</h2>
 <ol class="kv">${pendList}</ol>
 </section>
-<footer class="foot">Relatório local do Lendário OS · fora de repositórios e sem recursos externos. <a href="#top">Voltar ao início</a></footer>
+<footer class="foot">Relatório local do LendárioOS · fora de repositórios e sem recursos externos. <a href="#top">Voltar ao início</a></footer>
 </main>
 <script>${script}</script></body></html>\n`;
 }

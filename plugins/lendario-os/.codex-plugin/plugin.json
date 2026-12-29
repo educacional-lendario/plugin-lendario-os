@@ -8,7 +8,7 @@
   "keywords": ["workflow", "spec", "tdd", "code-review", "company-brain"],
   "skills": "./skills/",
   "interface": {
-    "displayName": "Lendário OS",
+    "displayName": "LendárioOS",
     "composerIcon": "./assets/lendario-os.svg",
     "logo": "./assets/lendario-os.svg",
     "shortDescription": "A sua software house, sem ser técnico",
@@ -16,6 +16,6 @@
     "developerName": "Alan Nicolas",
     "category": "Developer Tools",
     "capabilities": ["Interactive", "Read", "Write"],
-    "defaultPrompt": ["Prepare este projeto para o Lendário OS.", "Retome a entrega em aberto e confira o que falta.", "Reproduza uma falha e escreva um teste antes de corrigir."]
+    "defaultPrompt": ["Prepare este projeto para o LendárioOS.", "Retome a entrega em aberto e confira o que falta.", "Reproduza uma falha e escreva um teste antes de corrigir."]
   }
 }

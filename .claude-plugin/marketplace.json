@@ -1,6 +1,6 @@
 {
   "name": "lendario-os",
-  "description": "Lendário OS, um MHTE (Minimal Harness Thin for Entrepreneurs).",
+  "description": "LendárioOS, um MHTE (Minimal Harness Thin for Entrepreneurs).",
   "owner": { "name": "Alan Nicolas" },
   "plugins": [
     {

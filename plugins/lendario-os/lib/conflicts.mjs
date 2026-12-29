@@ -66,7 +66,7 @@ export function aiox_check(root, options) {
     ...(installed ? { warning: 'incompatible' } : {}),
     detail: {
       message: installed
-        ? 'O AIOX está instalado e é incompatível com o Lendário OS. Siga a seção AIOX do los-setup para entender o motivo e remover com confirmação.'
+        ? 'O AIOX está instalado e é incompatível com o LendárioOS. Siga a seção AIOX do los-setup para entender o motivo e remover com confirmação.'
         : 'Nenhuma instalação do AIOX foi encontrada no computador. Confira os itens listados com o responsável pelo repositório.',
       ...found,
     },

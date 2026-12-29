@@ -4,8 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { LosError, STATE_DIR, fingerprint, repoRoot } from '../lib/git.mjs';
-import { council_enabled, listWork, projectConfigFile, readProjectConfig, readWork } from '../lib/store.mjs';
-import { project_docs } from '../lib/research/doc-rot.mjs';
+import { council_enabled, listWork, readProjectConfig, readWork } from '../lib/store.mjs';
 import * as work from '../lib/work.mjs';
 import { trace_status } from '../lib/trace.mjs';
 import { outcome_status, record_outcome } from '../lib/outcome.mjs';
@@ -14,9 +13,9 @@ import * as brain from '../lib/brain.mjs';
 import * as heuristics from '../lib/heuristics.mjs';
 import { aiox_check } from '../lib/conflicts.mjs';
 
-const HELP = `Lendário OS · Entregas de software no repositório Git\n\nUso  los <comando> [opções]    Saída em JSON, exceto help e brief.
+const HELP = `LendárioOS · Entregas de software no repositório Git\n\nUso  los <comando> [opções]    Saída em JSON, exceto help e brief.
 
-  init [--check CMD ...] [--brain-project ID]     configurar o projeto e criar os documentos que faltam em docs/
+  init [--check CMD ...] [--brain-project ID]     configurar o projeto
   setup cleanup [--dry-run | --confirm CODE | --decline CODE] [--judge JSON ...] [--except ID ...] [--include ID ...]
   setup restore BACKUP                            restaurar backup datado da limpa do computador
   setup globals [--confirm CODE | --restore BACKUP | --remove]   alinhar instruções globais das três IAs e gerar HTML comparativo
@@ -29,12 +28,15 @@ const HELP = `Lendário OS · Entregas de software no repositório Git\n\nUso  l
   ticket resume SLUG ID
   ticket prioritize SLUG ID --priority N
   flow SLUG [--limit N|none]                     consultar a fila ou definir o limite simultâneo
+  flow lease (acquire|status|renew|release) [SLUG] gerenciar lease cooperativo por checkout
+  flow liveness reset SLUG --stage STAGE --reason WHY resetar orçamento de liveness com auditoria
   ticket done SLUG ID
   verify SLUG [--ticket ID [--case R1]] [-- COMMAND ...]
   verify SLUG --ticket ID --case R1 --observed RESULT --by NAME --code HASH
   verify SLUG [--ticket ID] --red MESSAGE --change SOURCE [--change SOURCE ...] -- node --test --test-reporter=tap FILE
   review SLUG --verdict pass --by NAME --report FILE --code HASH --review-key KEY
   review SLUG --verdict changes --by NAME --report FILE [--code HASH] [--review-key KEY]
+  review gate-diff SLUG [--base REF]             rodar checagem determinística pré-revisão
   finish SLUG                                     repetir os testes e encerrar a entrega
   commit inspect [PATH ...]                       conferir branch, arquivos e riscos antes do commit
   ship commit-inspect [PATH ...]                  atalho equivalente em ship para inspecionar o commit
@@ -90,6 +92,9 @@ const HELP = `Lendário OS · Entregas de software no repositório Git\n\nUso  l
   council review --author codex|claude|gemini [--stage plan|spec|code|checkpoint] (--work SLUG | --input FILE [--previous JSON]) [--confirm HASH]
   council resolve --work SLUG --receipt HASH --refute FAMILY=EVIDENCE [...] [--confirm HASH]
   council waive --work SLUG --by NAME --statement WORDS [--confirm HASH]
+  council delegate --to WORKER --work SLUG --brief FILE preparar handoff/delegação explícita
+  council ingest SLUG --run ID --file FILE       importar retorno externo vinculado ao snapshot
+  council recover [--force]                      recuperar journal de patch interrompido
   doctor                                         conferir configuração e conexão
   brief                                           resumir a sessão para o assistente`;
 
@@ -130,12 +135,11 @@ function brief(cwd, extraWarning = null) {
   const personal = heuristics.heuristicsBrief();
   const skill = path.join(fileURLToPath(new URL('../skills/', import.meta.url)), '<name>', 'SKILL.md');
   return [
-    `Lendário OS is set up here. Memory: ${link ? 'Company Brain configured' : config.brain_project_id ? 'this project uses Company Brain, but this computer is not connected' : 'standalone, no Company Brain'}.`,
+    `LendárioOS is set up here. Memory: ${link ? 'Company Brain configured' : config.brain_project_id ? 'this project uses Company Brain, but this computer is not connected' : 'standalone, no Company Brain'}.`,
     'Load FIRST, before asking or searching. Claude: Skill lendario-os:<name>. Codex and Antigravity: read ' + JSON.stringify(skill) + '.',
     'los-heuristics = personal heuristics, outcomes, recurrence, retrospectives',
-    'los-research = app validation (JTBD), dossiers, APIs, libraries, how a closed app or binary works (reverse engineering), code architecture (page for the subject, HTML DAG for how parts connect, no HTML for a code change)',
+    'los-research = app validation (JTBD), dossiers, APIs, libraries, reverse engineering, code architecture (page for the subject, HTML DAG for how parts connect, no HTML for a code change)',
     'los-design = UX/UI flows, interaction alternatives, prototypes, accessibility and recovery states',
-    'los-docs = create or fill product.md, architecture.md, design.md, tidy README and guides, doc-rot (outdated or broken text)',
     'los-visualize = explain existing results with interactive reports, simulations and offline HTML comparisons',
     'los = new changes, even one-line access or billing rules, resume if next step unknown',
     'los-build = run checks and record proof at verify, TDD, tests, approved tickets, review fixes',
@@ -173,10 +177,6 @@ async function doctor(root) {
   const checks = [{ name: 'node', ok: major > 20 || (major === 20 && minor >= 12), detail: process.versions.node }];
   const config = readProjectConfig(root);
   checks.push({ name: 'project_checks', ok: config.checks.length > 0, detail: config.checks.length ? config.checks : 'los init --check "<comando de teste>"' });
-  if (existsSync(projectConfigFile(root))) {
-    const problems = project_docs(root);
-    checks.push({ name: 'project_docs', ok: true, ...(problems.length ? { warning: 'project_docs_incomplete' } : {}), detail: problems });
-  }
   for (const slug of listWork(root)) {
     try { summary(root, slug); } catch (error) { checks.push({ name: `work:${slug}`, ok: false, detail: error.message }); }
   }
@@ -232,7 +232,23 @@ async function main(argv) {
     return (await import('../lib/commit.mjs')).inspect_commit(repoRoot(), positionals.slice(1));
   }
   if (command === 'research') return (await import('../lib/research/index.mjs')).research(rest);
-  if (command === 'council') return (await import('../lib/council.mjs')).council(rest, parse);
+  if (command === 'council') {
+    if (['delegate', 'ingest', 'recover'].includes(rest[0])) {
+      const root = repoRoot();
+      const del = await import('../lib/delegate.mjs');
+      const { values, positionals } = parse(rest, { to: text, work: text, brief: text, run: text, file: text, token: text, force: { type: 'boolean' } });
+      const token = values.token || process.env.LOS_LEASE_TOKEN;
+      if (positionals[0] === 'ingest') {
+        return del.ingest_delegate_response(root, { slug: positionals[1] || values.work, runId: values.run, file: values.file, token });
+      }
+      if (positionals[0] === 'recover') {
+        return del.recover_patch_journal(root, { forceManual: values.force });
+      }
+      if (!values.brief || !existsSync(values.brief)) throw new LosError('invalid_arguments', 'Informe --to WORKER --work SLUG --brief FILE.');
+      return del.prepare_delegate_handoff(root, { slug: values.work, worker: values.to, briefText: readFileSync(values.brief, 'utf8'), token });
+    }
+    return (await import('../lib/council.mjs')).council(rest, parse);
+  }
   if (command === 'setup') {
     let optionalRoot = null;
     try { optionalRoot = repoRoot(); } catch {}
@@ -332,6 +348,24 @@ async function main(argv) {
       return summary(root, positionals[0]);
     }
     case 'flow': {
+      if (rest[0] === 'lease') {
+        const lease = await import('../lib/lease.mjs');
+        const { values, positionals } = parse(rest.slice(1), { ttl: text, host: text, token: text });
+        const [action, slug] = positionals;
+        const token = values.token || process.env.LOS_LEASE_TOKEN;
+        if (action === 'acquire') return lease.acquire_lease(root, { slug: slug || null, host: values.host, ttlMs: values.ttl ? Number(values.ttl) : undefined });
+        if (action === 'status') return { lease: lease.read_lease(root), expired: lease.lease_is_expired(lease.read_lease(root)) };
+        if (action === 'renew') return lease.renew_lease(root, { token, slug });
+        if (action === 'release') return lease.release_lease(root, { token });
+        throw new LosError('invalid_arguments', 'Use flow lease acquire, status, renew ou release.');
+      }
+      if (rest[0] === 'liveness') {
+        const lease = await import('../lib/lease.mjs');
+        const { values, positionals } = parse(rest.slice(1), { stage: text, reason: text });
+        const [action, slug] = positionals;
+        if (action === 'reset') return lease.reset_liveness(root, slug, { stage: values.stage, reason: values.reason });
+        throw new LosError('invalid_arguments', 'Use flow liveness reset SLUG --stage STAGE --reason WHY.');
+      }
       const { values, positionals: [slug] } = parse(rest, { limit: text });
       if (values.limit !== undefined) return work.update_flow(root, slug, 'limit', null, values);
       const state = readWork(root, slug);
@@ -355,6 +389,19 @@ async function main(argv) {
       return result;
     }
     case 'review': {
+      if (rest[0] === 'gate-diff') {
+        const gd = await import('../lib/gate-diff.mjs');
+        const { values, positionals } = parse(rest.slice(1), { base: text, justify: many });
+        const slug = positionals[0];
+        const state = slug ? readWork(root, slug) : null;
+        const baseCommit = values.base || state?.base_commit || null;
+        const snap = gd.capture_coherent_code_snapshot(root, { slug, baseCommit });
+        return gd.run_gate_diff(root, {
+          slug, baseCommit, route: state?.route || 'full',
+          approvedSpecSha: state?.approval?.spec_sha256 || null,
+          diffText: snap.diff_text, justifiedTestRemovals: values.justify || [],
+        });
+      }
       const { values, positionals } = parse(rest, { verdict: text, by: text, report: text, code: text, 'review-key': text });
       return { review: work.recordReview(root, positionals[0], values), next: summary(root, positionals[0]).next };
     }
@@ -368,8 +415,8 @@ async function main(argv) {
     }
     case 'finish': {
       const { positionals } = parse(rest);
-      const warnings = work.finishWork(root, positionals[0]);
-      return { ...summary(root, positionals[0]), warnings };
+      work.finishWork(root, positionals[0]);
+      return summary(root, positionals[0]);
     }
     case 'abandon': {
       const { values, positionals } = parse(rest, { reason: text });

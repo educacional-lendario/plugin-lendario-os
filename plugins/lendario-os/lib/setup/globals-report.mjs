@@ -146,7 +146,7 @@ export function render_globals_html(analysis) {
   const editedDiffHtml = editedHosts.length
     ? editedHosts.map(h => {
       const m = HOST_META[h.host] || { label: h.host, cls: 'c' };
-      const curBlk = [h.current_eos_block, h.current_personal_block].filter(Boolean).join('\n\n') || '(bloco removido à mão)';
+      const curBlk = [h.current_los_block, h.current_personal_block].filter(Boolean).join('\n\n') || '(bloco removido à mão)';
       const propBlk = [h.los_block, h.personal_block].filter(Boolean).join('\n\n');
       return `<div class="cf"><h3>Edição manual detectada em ${esc(m.label)} (<code>${esc(h.rel_path)}</code>)</h3>`
         + `<p class="sub">A atualização automática foi pausada para preservar sua edição. Abaixo está a diferença entre o bloco atual em disco e o bloco proposto; confirme apenas se quiser substituir.</p>`
@@ -156,7 +156,7 @@ export function render_globals_html(analysis) {
     : '';
 
   const sampleHost = hosts[0];
-  const sampleEos = sampleHost ? sampleHost.los_block : '';
+  const sampleLos = sampleHost ? sampleHost.los_block : '';
   const samplePersonal = sampleHost?.personal_block || '';
   const escapedAbsorbed = absorbed_rule_files.map(esc).join(', ');
   const migrationBox = proposed_rules_md
@@ -165,7 +165,7 @@ export function render_globals_html(analysis) {
       + `<pre class="blk">${esc(proposed_rules_md)}</pre>`
     : samplePersonal
       ? `<h3>Bloco pessoal lido de <code>~/.lendario-os/rules.md</code>${absorbed_rule_files.length ? ` (arquivando no backup: ${escapedAbsorbed})` : ''}</h3><pre class="blk">${esc(samplePersonal)}</pre>`
-      : `<p class="sub">Nenhum arquivo <code>~/.lendario-os/rules.md</code> nem regras pessoais para migrar: apenas o bloco enxuto do Lendário OS será gravado.</p>`;
+      : `<p class="sub">Nenhum arquivo <code>~/.lendario-os/rules.md</code> nem regras pessoais para migrar: apenas o bloco enxuto do LendárioOS será gravado.</p>`;
 
   const navLinks = files.map(f => {
     const m = HOST_META[f.host] || { cls: 'c' };
@@ -192,11 +192,11 @@ export function render_globals_html(analysis) {
 ${contraHtml}
 
 <h2 class="t">O que o setup propõe gravar</h2>
-<p class="sub">Um bloco enxuto da versão instalada do Lendário OS (até 250 palavras, sem ordem de abrir DAG ou gerar HTML) e um único bloco pessoal compartilhado. Tudo fora dos blocos e qualquer contradição não decidida permanecem intactos.</p>
+<p class="sub">Um bloco enxuto da versão instalada do LendárioOS (até 250 palavras, sem ordem de abrir DAG ou gerar HTML) e um único bloco pessoal compartilhado. Tudo fora dos blocos e qualquer contradição não decidida permanecem intactos.</p>
 <div class="cards">${wordCards}</div>
 ${editedDiffHtml}
-<h3>Bloco do Lendário OS (${sampleHost ? sampleHost.los_words : 0} palavras)</h3>
-<pre class="blk">${esc(sampleEos)}</pre>
+<h3>Bloco do LendárioOS (${sampleHost ? sampleHost.los_words : 0} palavras)</h3>
+<pre class="blk">${esc(sampleLos)}</pre>
 ${migrationBox}
 <p class="sub" style="margin-top:14px">Confirmação única (com backup automático e reversão por <code>los setup globals --restore &lt;backup&gt;</code>):</p>
 <div class="cmdbox">los setup globals --confirm ${esc(plan_code)}</div>

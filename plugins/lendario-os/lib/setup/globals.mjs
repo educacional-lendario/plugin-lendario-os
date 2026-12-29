@@ -143,7 +143,7 @@ function parse_managed_blocks(content, label) {
   return { los, personal };
 }
 
-export function build_eos_block(host, version, catalog = INSTALLED_SKILLS) {
+export function build_los_block(host, version, catalog = INSTALLED_SKILLS) {
   const has = name => catalog.includes(name);
   const pick = (...names) => names.find(has);
   const shapeSkill = pick('los-spec', 'los-shape');
@@ -165,7 +165,6 @@ export function build_eos_block(host, version, catalog = INSTALLED_SKILLS) {
     has('los-research') && '`los-research` for technical evidence, product validation and architecture',
     has('los-design') && '`los-design` for UX/UI flows and prototypes',
     has('los-visualize') && '`los-visualize` for interactive explanations of existing results',
-    has('los-docs') && '`los-docs` for project documentation and doc-rot',
     has('los-debug') && '`los-debug` for root-cause diagnosis',
     has('los-data') && '`los-data` for database design, migrations and audits',
     learnSkill && `\`${learnSkill}\` for personal heuristics and retrospectives`,
@@ -174,9 +173,9 @@ export function build_eos_block(host, version, catalog = INSTALLED_SKILLS) {
 
   const lines = [
     `<!-- lendario-os:start v${version} -->`,
-    '# Lendário OS',
+    '# LendárioOS',
     '',
-    `For software and product work in any Git repository, use Lendário OS first and follow the selected skill guide. ${openInstruction} Respect explicit tool choices, project instructions and unrelated requests.`,
+    `For software and product work in any Git repository, use LendárioOS first and follow the selected skill guide. ${openInstruction} Respect explicit tool choices, project instructions and unrelated requests.`,
     '',
     `Route by intent: ${routes}.`,
     '',
@@ -280,10 +279,10 @@ function split_markdown_sections(content, fileId) {
 function summarize_section_pt(sec) {
   const h = sec.normHeading;
   const b = sec.body;
-  if (/enterpriseos|skills sub skills/.test(h) || /Before\/After DAG on the first turn/i.test(b)) {
+  if (/lendarioos|skills sub skills/.test(h) || /Before\/After DAG on the first turn/i.test(b)) {
     return /Before\/After DAG|DAG interativo/i.test(b)
-      ? 'Instrução do Lendário OS com a ordem antiga de abrir o DAG em toda análise.'
-      : 'Roteamento principal para usar as skills do Lendário OS primeiro.';
+      ? 'Instrução do LendárioOS com a ordem antiga de abrir o DAG em toda análise.'
+      : 'Roteamento principal para usar as skills do LendárioOS primeiro.';
   }
   if (/revisao de arquitetura/.test(h)) return 'Regra complementar que mandava abrir o HTML com DAG na primeira resposta.';
   if (/communicating clearly/.test(h)) return 'Escrever de forma simples e direta, em frases completas.';
@@ -314,14 +313,14 @@ function summarize_section_pt(sec) {
 }
 
 const HOST_SPECIFIC_RE = /^(?:codex specifics|tool selection|gemini added memories|memory|file authoring|project defaults)$/;
-const LEGACY_LOS_HEADING_RE = /^(?:enterpriseos|revisao de arquitetura.*)$/;
+const LEGACY_LOS_HEADING_RE = /^(?:lendarioos|revisao de arquitetura.*)$/;
 const HEURISTICS_BOILERPLATE_RE = /^(?:alan nicolas decision heuristics.*|mandatory pre decision lookup.*|6 root axioms|12 core operational heuristics)$/;
 
 const CANONICAL_TOPICS = [
   {
     id: 'los_first',
-    title: 'Usar o Lendário OS primeiro',
-    test: s => /use Lendário OS first|lendario-os:<name>|<!-- lendario-os:start/i.test(s.raw),
+    title: 'Usar o LendárioOS primeiro',
+    test: s => /use LendárioOS first|lendario-os:<name>|<!-- lendario-os:start/i.test(s.raw),
   },
   {
     id: 'force_dag',
@@ -454,14 +453,14 @@ function adapt_eol(block, eol) {
 
 export function analyze_globals({ env = process.env } = {}) {
   const home = env.HOME || homedir();
-  const losHome = env.LOS_HOME || path.join(home, '.lendario-os');
-  ensure_inside_home_and_outside_git(losHome, home, losHome);
+  const eosHome = env.LOS_HOME || path.join(home, '.lendario-os');
+  ensure_inside_home_and_outside_git(eosHome, home, eosHome);
   const version = env.LOS_SETUP_VERSION_OVERRIDE || PLUGIN_MANIFEST.version;
   const installedSet = detect_installed_hosts(env, home);
-  const statePath = path.join(losHome, 'globals-state.json');
+  const statePath = path.join(eosHome, 'globals-state.json');
   const savedState = readJson(statePath, { permission: false, blocks: {}, archived_backups: [] });
 
-  const rulesPath = path.join(losHome, 'rules.md');
+  const rulesPath = path.join(eosHome, 'rules.md');
   const hasRulesMd = existsSync(rulesPath);
   if (hasRulesMd) validate_and_resolve_global_path(rulesPath, home);
   const existingRulesMd = hasRulesMd ? readFileSync(rulesPath, 'utf8') : null;
@@ -612,7 +611,7 @@ export function analyze_globals({ env = process.env } = {}) {
       resolved: true,
       left: { host: 'claude', label: '~/.claude/CLAUDE.md', anchor: claudeEosSec.sec.anchor, quote: 'reuse --snapshot FILE --topic SUBJECT' },
       right: { host: 'claude', label: 'revisao-arquitetura.md', anchor: arqRuleSec.sec.anchor, quote: 'use los research architecture --temporary' },
-      explanation: 'Resolvida na proposta: os dois trechos antigos do Lendário OS saem (com backup) e a regra passa a vir só da skill instalada.',
+      explanation: 'Resolvida na proposta: os dois trechos antigos do LendárioOS saem (com backup) e a regra passa a vir só da skill instalada.',
     });
   }
 
@@ -660,7 +659,7 @@ export function analyze_globals({ env = process.env } = {}) {
       const s = item.sec;
       const h = s.normHeading;
       if (!s.body) return false;
-      if (LEGACY_LOS_HEADING_RE.test(h) || /Before\/After DAG on the first turn/i.test(s.raw)) return 'legacy_los';
+      if (LEGACY_LOS_HEADING_RE.test(h) || /Before\/After DAG on the first turn/i.test(s.raw)) return 'legacy_eos';
       if (HOST_SPECIFIC_RE.test(h)) return false;
       if (undecidedHeadingConflicts.has(h)) return false;
       if (h === 'skills sub skills' || h === 'abertura' || h === 'alan s global agent rules') return false;
@@ -736,16 +735,16 @@ export function analyze_globals({ env = process.env } = {}) {
   const hostsOutput = [];
   for (const hr of hostRecords) {
     const eol = hr.existed && hr.raw ? detect_eol(hr.raw) : '\n';
-    let targetLosBlockLf = build_eos_block(hr.host, version);
+    let targetLosBlockLf = build_los_block(hr.host, version);
     let downgrade_blocked = false;
 
     const savedHost = savedState.blocks?.[hr.host] || null;
-    const existingEosSha = hr.blocks.los ? sha256(hr.blocks.los.raw.replace(/\r\n/g, '\n')) : null;
+    const existingLosSha = hr.blocks.los ? sha256(hr.blocks.los.raw.replace(/\r\n/g, '\n')) : null;
     const existingPersonalSha = hr.blocks.personal ? sha256(hr.blocks.personal.raw.replace(/\r\n/g, '\n')) : null;
 
     let status = 'missing';
     if (hr.blocks.los || hr.blocks.personal) {
-      const losEdited = !savedHost?.los_sha256 || savedHost.los_sha256 !== existingEosSha;
+      const losEdited = !savedHost?.los_sha256 || savedHost.los_sha256 !== existingLosSha;
       const personalEdited = Boolean(savedHost && (savedHost.personal_sha256 ?? null) !== existingPersonalSha);
       if (losEdited || personalEdited) {
         status = 'edited';
@@ -755,7 +754,7 @@ export function analyze_globals({ env = process.env } = {}) {
         const personalMatches = (personalBlockLf ? sha256(personalBlockLf) : null) === existingPersonalSha;
         status = personalMatches ? 'current' : 'outdated';
       } else {
-        const eosMatches = sha256(targetLosBlockLf) === existingEosSha;
+        const eosMatches = sha256(targetLosBlockLf) === existingLosSha;
         const personalMatches = (personalBlockLf ? sha256(personalBlockLf) : null) === existingPersonalSha;
         status = eosMatches && personalMatches ? 'current' : 'outdated';
       }
@@ -771,20 +770,20 @@ export function analyze_globals({ env = process.env } = {}) {
       const edits = [];
       for (const s of hr.strippedSections) {
         const h = s.normHeading;
-        if (LEGACY_LOS_HEADING_RE.test(h) || (h !== 'skills sub skills' && /Before\/After DAG on the first turn|use Lendário OS first even without/i.test(s.raw))) {
-          replaced_sections.push(`${s.heading}: bloco manual antigo do Lendário OS`);
+        if (LEGACY_LOS_HEADING_RE.test(h) || (h !== 'skills sub skills' && /Before\/After DAG on the first turn|use LendárioOS first even without/i.test(s.raw))) {
+          replaced_sections.push(`${s.heading}: bloco manual antigo do LendárioOS`);
           edits.push({ start: s.start, end: s.end, replacement: '' });
           continue;
         }
-        if (h === 'skills sub skills' && /use Lendário OS first|Before\/After DAG/i.test(s.raw)) {
+        if (h === 'skills sub skills' && /use LendárioOS first|Before\/After DAG/i.test(s.raw)) {
           const keptLines = s.raw.split(/\r?\n/).filter(line => {
             if (/^#{1,3}\s+/.test(line)) return true;
-            if (/use Lendário OS first|Route by the requested action|Record the real model and host|For UX\/UI use `los-design`|Use `los` for new changes|Before decisions, when evaluating/i.test(line)) {
+            if (/use LendárioOS first|Route by the requested action|Record the real model and host|For UX\/UI use `los-design`|Use `los` for new changes|Before decisions, when evaluating/i.test(line)) {
               return false;
             }
             return true;
           });
-          replaced_sections.push(`${s.heading}: parágrafos antigos do Lendário OS (mantidas regras locais de pastas do Codex)`);
+          replaced_sections.push(`${s.heading}: parágrafos antigos do LendárioOS (mantidas regras locais de pastas do Codex)`);
           edits.push({ start: s.start, end: s.end, replacement: keptLines.join(eol).replace(/(?:\r?\n){3,}/g, eol + eol) });
           continue;
         }
@@ -861,7 +860,7 @@ export function analyze_globals({ env = process.env } = {}) {
       existed: hr.existed,
       status,
       downgrade_blocked,
-      current_eos_block: hr.blocks.los ? hr.blocks.los.raw.replace(/\r\n/g, '\n') : null,
+      current_los_block: hr.blocks.los ? hr.blocks.los.raw.replace(/\r\n/g, '\n') : null,
       current_personal_block: hr.blocks.personal ? hr.blocks.personal.raw.replace(/\r\n/g, '\n') : null,
       los_block: targetLosBlockLf,
       los_words: count_words(targetLosBlockLf),
@@ -924,7 +923,7 @@ export function analyze_globals({ env = process.env } = {}) {
 
   return {
     home,
-    losHome,
+    eosHome,
     version,
     statePath,
     savedState,
@@ -945,7 +944,7 @@ export function analyze_globals({ env = process.env } = {}) {
 
 export function preview_globals({ env = process.env } = {}) {
   const analysis = analyze_globals({ env });
-  const reportDir = path.join(analysis.losHome, 'reports');
+  const reportDir = path.join(analysis.eosHome, 'reports');
   ensure_inside_home_and_outside_git(reportDir, analysis.home, reportDir);
   mkdirSync(reportDir, { recursive: true, mode: 0o700 });
   const report = path.join(reportDir, 'global-instructions.html');
@@ -973,7 +972,7 @@ export function preview_globals({ env = process.env } = {}) {
       words_before: h.words_before,
       words_after: h.words_after,
       replaced_sections: h.replaced_sections,
-      current_eos_block: h.current_eos_block,
+      current_los_block: h.current_los_block,
       current_personal_block: h.current_personal_block,
       los_block: h.los_block,
       personal_block: h.personal_block,
@@ -982,8 +981,8 @@ export function preview_globals({ env = process.env } = {}) {
   };
 }
 
-function create_globals_backup({ losHome, backupId, planCode = null, hostEntries = [], absorbedRules = [], rulesPath = null, statePath }) {
-  const backupRoot = path.join(losHome, 'backups', backupId);
+function create_globals_backup({ eosHome, backupId, planCode = null, hostEntries = [], absorbedRules = [], rulesPath = null, statePath }) {
+  const backupRoot = path.join(eosHome, 'backups', backupId);
   mkdirSync(path.join(backupRoot, 'files'), { recursive: true, mode: 0o700 });
   const entries = [];
 
@@ -1103,11 +1102,11 @@ function rollback_from_manifest(manifest, backupRoot, home, { suspendPermission 
 export function confirm_globals(planCode, { env = process.env } = {}) {
   if (!planCode) throw new LosError('invalid_arguments', 'Informe o código do plano em --confirm <código>.');
   const home = env.HOME || homedir();
-  const losHome = env.LOS_HOME || path.join(home, '.lendario-os');
-  ensure_inside_home_and_outside_git(losHome, home, losHome);
-  mkdirSync(losHome, { recursive: true, mode: 0o700 });
+  const eosHome = env.LOS_HOME || path.join(home, '.lendario-os');
+  ensure_inside_home_and_outside_git(eosHome, home, eosHome);
+  mkdirSync(eosHome, { recursive: true, mode: 0o700 });
 
-  return with_lock(path.join(losHome, 'globals.lock'), () => {
+  return with_lock(path.join(eosHome, 'globals.lock'), () => {
     const analysis = analyze_globals({ env });
     if (analysis.plan_code !== planCode) {
       throw new LosError('plan_changed', 'Algum arquivo global mudou desde a prévia. Rode los setup globals novamente.', 'los setup globals');
@@ -1125,7 +1124,7 @@ export function confirm_globals(planCode, { env = process.env } = {}) {
     const stamp = new Date().toISOString().replace(/[:.]/g, '-');
     const backupId = `globals-${stamp}`;
     const { backupRoot, manifest } = create_globals_backup({
-      losHome: analysis.losHome,
+      eosHome: analysis.eosHome,
       backupId,
       planCode: analysis.plan_code,
       hostEntries: analysis.hosts,
@@ -1201,12 +1200,12 @@ export function restore_globals(backupId, { env = process.env } = {}) {
     throw new LosError('unknown_backup', `Identificador de backup inválido: ${backupId}.`);
   }
   const home = env.HOME || homedir();
-  const losHome = env.LOS_HOME || path.join(home, '.lendario-os');
-  ensure_inside_home_and_outside_git(losHome, home, losHome);
-  mkdirSync(losHome, { recursive: true, mode: 0o700 });
+  const eosHome = env.LOS_HOME || path.join(home, '.lendario-os');
+  ensure_inside_home_and_outside_git(eosHome, home, eosHome);
+  mkdirSync(eosHome, { recursive: true, mode: 0o700 });
 
-  return with_lock(path.join(losHome, 'globals.lock'), () => {
-    const backupRoot = path.join(losHome, 'backups', backupId);
+  return with_lock(path.join(eosHome, 'globals.lock'), () => {
+    const backupRoot = path.join(eosHome, 'backups', backupId);
     const manifestPath = path.join(backupRoot, 'manifest.json');
     if (!existsSync(manifestPath)) throw new LosError('unknown_backup', `Backup desconhecido: ${backupId}.`);
     const manifest = readJson(manifestPath, null);
@@ -1223,13 +1222,13 @@ export function restore_globals(backupId, { env = process.env } = {}) {
 
 export function remove_globals({ env = process.env } = {}) {
   const home = env.HOME || homedir();
-  const losHome = env.LOS_HOME || path.join(home, '.lendario-os');
-  ensure_inside_home_and_outside_git(losHome, home, losHome);
-  mkdirSync(losHome, { recursive: true, mode: 0o700 });
+  const eosHome = env.LOS_HOME || path.join(home, '.lendario-os');
+  ensure_inside_home_and_outside_git(eosHome, home, eosHome);
+  mkdirSync(eosHome, { recursive: true, mode: 0o700 });
 
-  return with_lock(path.join(losHome, 'globals.lock'), () => {
+  return with_lock(path.join(eosHome, 'globals.lock'), () => {
     const installed = detect_installed_hosts(env, home);
-    const statePath = path.join(losHome, 'globals-state.json');
+    const statePath = path.join(eosHome, 'globals-state.json');
     const prevState = readJson(statePath, { permission: false, blocks: {}, archived_backups: [] });
     const candidates = [];
 
@@ -1248,7 +1247,7 @@ export function remove_globals({ env = process.env } = {}) {
     const stamp = new Date().toISOString().replace(/[:.]/g, '-');
     const backupId = `globals-remove-${stamp}`;
     const { backupRoot, manifest } = create_globals_backup({
-      losHome,
+      eosHome,
       backupId,
       hostEntries: candidates,
       statePath,
@@ -1293,19 +1292,19 @@ export function remove_globals({ env = process.env } = {}) {
 
 export function sync_globals_on_session_start({ env = process.env } = {}) {
   const home = env.HOME || homedir();
-  const losHome = env.LOS_HOME || path.join(home, '.lendario-os');
-  ensure_inside_home_and_outside_git(losHome, home, losHome);
-  const statePath = path.join(losHome, 'globals-state.json');
+  const eosHome = env.LOS_HOME || path.join(home, '.lendario-os');
+  ensure_inside_home_and_outside_git(eosHome, home, eosHome);
+  const statePath = path.join(eosHome, 'globals-state.json');
   if (!existsSync(statePath)) return { synced: false, reason: 'no_permission', skipped_edited: [] };
   const saved = readJson(statePath, null);
   if (!saved || saved.permission !== true) return { synced: false, reason: 'no_permission', skipped_edited: [] };
 
-  return with_lock(path.join(losHome, 'globals.lock'), () => {
+  return with_lock(path.join(eosHome, 'globals.lock'), () => {
     const current = readJson(statePath, null);
     if (!current || current.permission !== true) return { synced: false, reason: 'no_permission', skipped_edited: [] };
 
     const version = env.LOS_SETUP_VERSION_OVERRIDE || PLUGIN_MANIFEST.version;
-    const rulesPath = path.join(losHome, 'rules.md');
+    const rulesPath = path.join(eosHome, 'rules.md');
     if (existsSync(rulesPath)) validate_and_resolve_global_path(rulesPath, home);
     const rulesText = existsSync(rulesPath) ? readFileSync(rulesPath, 'utf8') : null;
     const personalBlockLf = build_personal_block(rulesText);
@@ -1338,7 +1337,7 @@ export function sync_globals_on_session_start({ env = process.env } = {}) {
       }
 
       // R10: Never downgrade newer version
-      let targetLosLf = build_eos_block(spec.host, version);
+      let targetLosLf = build_los_block(spec.host, version);
       let effectiveVer = version;
       if (blocks.los.version && compare_semver(version, blocks.los.version) < 0) {
         targetLosLf = blocks.los.raw.replace(/\r\n/g, '\n');
@@ -1350,14 +1349,14 @@ export function sync_globals_on_session_start({ env = process.env } = {}) {
       if (targetLosSha === diskLosSha && targetPersonalSha === diskPersonalSha) continue;
 
       const eol = detect_eol(raw);
-      const newLos = adapt_eol(targetLosLf, eol);
+      const newEos = adapt_eol(targetLosLf, eol);
       const newPersonal = personalBlockLf ? adapt_eol(personalBlockLf, eol) : null;
 
       // Replace each block at its own exact [start, end] span so user text BETWEEN blocks is preserved byte-for-byte! (R6)
       let updated;
       if (blocks.personal && newPersonal) {
         const edits = [
-          { start: blocks.los.start, end: blocks.los.end, text: newLos },
+          { start: blocks.los.start, end: blocks.los.end, text: newEos },
           { start: blocks.personal.start, end: blocks.personal.end, text: newPersonal },
         ].sort((a, b) => b.start - a.start);
         updated = raw;
@@ -1369,16 +1368,16 @@ export function sync_globals_on_session_start({ env = process.env } = {}) {
             const afterPersonal = strip_one_sep_start(raw.slice(blocks.personal.end));
             const mid = raw.slice(blocks.los.end, blocks.personal.start);
             const cleanMid = /\S/.test(mid) ? mid : (afterPersonal ? eol + eol : eol);
-            return raw.slice(0, blocks.los.start) + newLos + cleanMid + afterPersonal;
+            return raw.slice(0, blocks.los.start) + newEos + cleanMid + afterPersonal;
           })()
           : (() => {
             const beforePersonal = raw.slice(0, blocks.personal.start);
             const mid = strip_one_sep_start(raw.slice(blocks.personal.end, blocks.los.start));
-            return beforePersonal + mid + newLos + raw.slice(blocks.los.end);
+            return beforePersonal + mid + newEos + raw.slice(blocks.los.end);
           })();
         updated = withEos;
       } else {
-        const stack = [newLos, newPersonal].filter(Boolean).join(eol + eol);
+        const stack = [newEos, newPersonal].filter(Boolean).join(eol + eol);
         updated = raw.slice(0, blocks.los.start) + stack + raw.slice(blocks.los.end);
       }
 
@@ -1405,7 +1404,7 @@ export function sync_globals_on_session_start({ env = process.env } = {}) {
     const stamp = new Date().toISOString().replace(/[:.]/g, '-');
     const backupId = `globals-sync-${stamp}`;
     const { backupRoot, manifest } = create_globals_backup({
-      losHome,
+      eosHome,
       backupId,
       hostEntries: pendingWrites,
       statePath,

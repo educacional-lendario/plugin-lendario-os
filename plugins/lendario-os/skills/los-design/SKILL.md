@@ -11,7 +11,7 @@ For advice or a critique, answer directly in the person's language. For delivery
 
 ## Choose the smallest useful check
 
-Read `docs/design.md` first if it exists. This skill decides what changes there, and the spec names the section. Inspect the existing flow, design system, real constraints and evidence first. Separate observations from hypotheses. Mark missing evidence. For a settled spacing change, reuse the component and inspect the rendered result. Skip this process for an internal change with no effect on the user.
+Inspect the existing flow, design system, real constraints and evidence first. Separate observations from hypotheses. Mark missing evidence. For a settled spacing change, reuse the component and inspect the rendered result. Skip this process for an internal change with no effect on the user.
 
 Open only the guide the decision needs.
 

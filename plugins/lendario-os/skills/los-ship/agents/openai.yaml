@@ -1,3 +1,3 @@
 interface:
-  display_name: "Lendário OS · Entrega"
+  display_name: "LendárioOS · Entrega"
   short_description: "Commits por assunto, fechamento, Git, CI/CD, deploy e rollback"
