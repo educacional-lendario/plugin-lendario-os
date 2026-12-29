@@ -4,34 +4,34 @@
 
 # LendárioOS
 
-**MHTE: Minimal Harness Thin for Entrepreneurs.** A sua software house, sem você ser técnico.
+**A sua software house AI First.** Uma fábrica de software, apps, skills, agentes e projetos AI First — entregue como um plugin para **Claude Code**, **Codex** e **Antigravity**.
 
-Você conta o que precisa e aprova o combinado. A equipe de IA constrói, testa e revisa. Quando algo quebra, ela procura a causa antes de corrigir.
+Você descreve o que quer construir e aprova a especificação. O time de agentes projeta, testa, implementa e revisa com provas ligadas à versão exata do código.
 
-Este repositório distribui o plugin oficial do **LendárioOS** (`v0.6.0`) para **Claude Code**, **Codex** e **Antigravity**.
-
----
-
-## O que é um MHTE
-
-Harness é a estrutura em volta da IA: o que ela lê, as etapas que segue e o que precisa provar antes de dizer que terminou.
-
-- **Minimal.** Só as etapas que o risco pede. Uma pergunta recebe uma resposta. Uma mudança simples recebe um combinado curto, teste e revisão. Dinheiro, permissões e dados guardados passam pelo caminho completo.
-- **Thin.** Uma camada fina sobre o Claude Code, o Codex ou o Antigravity, que você já usa. Cada skill é lida só quando o pedido precisa dela. Você pode trocar de assistente e continuar na mesma pasta.
-- **For Entrepreneurs.** Feito para quem tem um negócio e quer decidir, não programar. O LendárioOS cria software. Ele não administra a empresa nem vende por você.
+Este repositório distribui o plugin oficial do **LendárioOS** (`v0.6.0`).
 
 ---
 
-## Um pedido do começo ao fim
+## O que é o LendárioOS (MHTE)
 
-> A loja recusa a devolução no 14º dia, e esse dia ainda vale. Descubra o motivo e corrija.
+**MHTE** (*Minimal Harness Thin for Entrepreneurs*) é a camada fina de engenharia que organiza como seus agentes constroem software:
 
-1. Um teste reproduz a falha do 14º dia antes de alterar o código.
-2. A correção é feita e o mesmo teste passa.
-3. Quem revisa não é quem escreveu.
-4. Se alguém mexer no código depois, a entrega não fecha até ser conferida de novo.
+- **Fábrica de software, apps, skills e agentes.** Estruturado para criar e evoluir produtos reais (web, APIs, bancos de dados, automações, skills e sistemas multiagente) com disciplina de engenharia.
+- **Minimal.** Só ativa as etapas que o risco pede. Uma pergunta recebe resposta direta. Uma mudança simples segue rota rápida. Dados, dinheiro, permissões, segurança e contratos públicos passam pela rota completa.
+- **Thin.** Sem runtime pesado nem vendor lock-in: roda nativamente sobre Claude Code, Codex e Antigravity, carregando cada skill apenas quando o pedido exige. Você pode trocar de ferramenta na mesma pasta sem perder estado.
+- **Independente do Company Brain.** Funciona completo sozinho; quando conectado ao Company Brain (projeto separado e opcional), consulta decisões da empresa e devolve aprendizados para revisão.
 
-**A sua parte são três momentos.** Conte o que quer, para quem e como vai saber que deu certo. Leia o combinado e corrija o que estiver errado. Autorize à parte o que publica, gasta, apaga ou envia.
+---
+
+## Como funciona na prática
+
+> “Adicione autenticação com Magic Link e limite de créditos por plano no app, sem quebrar as sessões ativas.”
+
+1. **Especificação antes do código.** O pedido vira regras claras e testáveis que você aprova antes de qualquer alteração.
+2. **Prova antes da correção (TDD).** Os testes reproduzem o comportamento esperado (ou a falha) e precisam passar na versão exata entregue.
+3. **Revisão independente.** Quem revisa não é quem escreveu o código — com opção de Conselho de modelos (Claude Code + Codex + Gemini).
+4. **Integridade travada por revisão.** Editar o código depois da revisão invalida a prova e exige nova conferência antes de fechar.
+5. **Autorização separada.** Aprovar a especificação nunca autoriza deploy, delete em produção, push ou gasto externo sem seu OK explícito.
 
 ---
 
@@ -39,12 +39,13 @@ Harness é a estrutura em volta da IA: o que ela lê, as etapas que segue e o qu
 
 | Você escreve | O que acontece |
 |---|---|
-| “Quero uma tela de pedidos para a equipe do balcão.” | Combina requisitos e fluxo com você antes de construir. |
-| “Isto parou de funcionar. Descubra por quê.” | Reproduz e investiga a causa antes de alterar código. |
-| “Qual ferramenta serve para isto?” | Pesquisa em fontes primárias e apresenta recomendação com evidências. |
-| “Analise a arquitetura deste projeto.” | Gera e abre o mapa interativo (DAG) com antes e depois. |
-| “Faça o commit separado por assunto.” | Agrupa alterações localmente por assunto sem dar push sem pedir. |
-| “Continue de onde paramos.” | Lê o estado da entrega em `.lendario-os/` e segue do próximo passo. |
+| “Quero construir um app de triagem de leads com Supabase e painel web.” | Entrevista requisitos, propõe UX/arquitetura e combina o plano antes de codar. |
+| “O webhook de pagamento está duplicando cobranças. Descubra o motivo e corrija.” | Investiga a causa-raiz, cria teste de regressão e só corrige com prova. |
+| “Crie uma skill/agente novo para automatizar este fluxo.” | Estrutura, valida e testa o componente dentro das regras do projeto. |
+| “Compare duas stacks ou APIs para este projeto e recomende uma.” | Pesquisa fontes primárias e entrega comparação auditável. |
+| “Analise a arquitetura deste repositório e o impacto desta mudança.” | Gera e abre o mapa interativo (DAG) com Antes e Depois. |
+| “Faça os commits separados por assunto.” | Agrupa as mudanças localmente por assunto sem dar push sem autorização. |
+| “Continue de onde paramos.” | Lê o estado da entrega em `.lendario-os/` e retoma do próximo passo. |
 
 ---
 
@@ -105,7 +106,7 @@ Abra uma nova sessão após instalar.
    - **Codex:** `$lendario-os:los-setup`
    - **Antigravity:** peça “Use o LendárioOS para preparar este projeto”
 2. Confira os comandos de teste configurados e abra uma nova sessão na mesma pasta.
-3. Descreva o que precisa ou retome uma entrega aberta com `/lendario-os:los` (Claude Code) ou `$lendario-os:los` (Codex).
+3. Descreva o que precisa construir ou retome uma entrega aberta com `/lendario-os:los` (Claude Code) ou `$lendario-os:los` (Codex).
 
 > **Compatibilidade com AIOX:** o LendárioOS não convive com o AIOX no mesmo perfil porque os dois disputam ganchos e condução das entregas. O `los-setup` detecta conflitos e remove apenas o que você confirmar, preservando seus repositórios. Veja [o guia de limpeza do AIOX](plugins/lendario-os/skills/los-setup/references/aiox.md).
 
@@ -114,8 +115,6 @@ Abra uma nova sessão após instalar.
 - **Resposta direta** — perguntas, consultas e experimentos descartáveis. Nenhuma entrega é aberta.
 - **Rota rápida (`quick`)** — mudança clara e fácil de desfazer. Especificação curta, teste e revisão.
 - **Rota completa (`full`)** — dados persistentes, dinheiro, permissões, segurança, contratos públicos, múltiplas mudanças ou decisões em aberto. Especificação aprovada, tarefas com dependências, provas por requisito e revisão independente. O risco vale mesmo em uma alteração de uma linha.
-
-O estado da entrega fica em `.lendario-os/` na pasta do projeto, permitindo trocar entre Claude Code, Codex e Antigravity sem perder contexto. O **Company Brain** é opcional: o LendárioOS funciona completo em modo standalone e, quando conectado ao Company Brain, consulta decisões da empresa e devolve propostas para revisão.
 
 ---
 
