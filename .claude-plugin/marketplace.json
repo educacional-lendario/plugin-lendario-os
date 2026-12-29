@@ -5,7 +5,7 @@
   "plugins": [
     {
       "name": "lendario-os",
-      "source": "./plugins/lendario-os",
+      "source": "./",
       "category": "development",
       "homepage": "https://github.com/educacional-lendario/plugin-lendario-os",
       "description": "MHTE: Minimal Harness Thin for Entrepreneurs. A sua software house, sem você ser técnico. Do pedido ao software testado e revisado."
