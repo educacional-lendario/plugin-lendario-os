@@ -31,7 +31,7 @@ Show the comparative HTML report (`report`, titled "O que cada IA lÃª sobre vocÃ
 
 ## 3. Remove AIOX if present
 
-Run `los doctor` and read its `aiox` check. If anything appears, read [references/aiox.md](references/aiox.md), explain the conflict, show what was found and remove only what the person confirms.
+Run `los doctor` and read its `aiox` check. If anything appears, read [references/aiox-remover.md](references/aiox-remover.md), explain the conflict, show what was found and remove only what the person confirms.
 
 ## 4. Find the project checks
 

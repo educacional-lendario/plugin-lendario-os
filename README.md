@@ -108,7 +108,7 @@ Abra uma nova sessão após instalar.
 2. Confira os comandos de teste configurados e abra uma nova sessão na mesma pasta.
 3. Descreva o que precisa construir ou retome uma entrega aberta com `/lendario-os:los` (Claude Code) ou `$lendario-os:los` (Codex).
 
-> **Compatibilidade com AIOX:** o LendárioOS não convive com o AIOX no mesmo perfil porque os dois disputam ganchos e condução das entregas. O `los-setup` detecta conflitos e remove apenas o que você confirmar, preservando seus repositórios. Veja [o guia de limpeza do AIOX](plugins/lendario-os/skills/los-setup/references/aiox.md).
+> **Incompatível com AIOX e Sinkra:** o LendárioOS tem zero compatibilidade com AIOX ou Sinkra — não convive com o AIOX no mesmo perfil porque os dois disputam ganchos e condução das entregas. O `los-setup` detecta conflitos e remove apenas o que você confirmar, preservando seus repositórios. Veja [o guia de limpeza do AIOX](plugins/lendario-os/skills/los-setup/references/aiox-remover.md).
 
 ### Três rotas proporcionais ao risco
 
