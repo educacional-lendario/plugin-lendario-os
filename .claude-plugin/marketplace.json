@@ -1,0 +1,21 @@
+{
+  "name": "enterprise-os",
+  "description": "EnterpriseOS, um MHTE (Minimal Harness Thin for Entrepreneurs).",
+  "owner": { "name": "Alan Nicolas" },
+  "plugins": [
+    {
+      "name": "enterprise-os",
+      "source": "./plugins/enterprise-os",
+      "category": "development",
+      "homepage": "https://github.com/educacional-lendario/plugin-lendario-os",
+      "description": "MHTE: Minimal Harness Thin for Entrepreneurs. A sua software house, sem você ser técnico. Do pedido ao software testado e revisado."
+    },
+    {
+      "name": "contexto-300k",
+      "source": { "source": "github", "repo": "oalanicolas/contexto-300k" },
+      "category": "productivity",
+      "homepage": "https://github.com/oalanicolas/contexto-300k",
+      "description": "Handoff automático antes da compactação no Claude Code, Codex e Antigravity. No Claude Code, também limita o contexto a 300 mil tokens."
+    }
+  ]
+}

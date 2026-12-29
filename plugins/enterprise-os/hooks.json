@@ -1,0 +1,18 @@
+{
+  "enterprise-os": {
+    "enabled": true,
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "node ./scripts/eos.mjs brief --antigravity",
+        "timeout": 10
+      }
+    ],
+    "PreInvocation": [
+      { "type": "command", "command": "node ./scripts/eos.mjs architecture-hook", "timeout": 10 }
+    ],
+    "Stop": [
+      { "type": "command", "command": "node ./scripts/eos.mjs architecture-hook", "timeout": 10 }
+    ]
+  }
+}

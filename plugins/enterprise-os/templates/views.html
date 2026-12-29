@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visões do projeto</title>
+<style>
+*{box-sizing:border-box}
+:root{font:15px/1.45 system-ui,sans-serif;color:#1e3539;background:#fafaf8;--ink:#133737;--accent:#176557;--line:#dce3df}
+body{margin:0;display:grid;grid-template-columns:226px minmax(0,1fr);height:100vh;height:100dvh;overflow:hidden}
+nav{padding:23px 14px;border-right:1px solid var(--line);background:#f3f5f2;overflow:auto}
+nav h1{font:normal 25px/1.12 Georgia,serif;letter-spacing:-.7px;margin:4px 9px 24px}
+.eyebrow{font-size:10px;letter-spacing:1.7px;text-transform:uppercase;font-weight:750;color:#4e665f;margin:0 9px}
+a{color:inherit;text-decoration:none}
+button,select{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #c77b26;outline-offset:2px}
+#topics{display:grid;gap:5px;margin-top:10px}
+#topics a{display:grid;grid-template-columns:19px 1fr;gap:8px;border:1px solid transparent;padding:11px 8px;border-radius:6px;align-items:baseline;font-size:14px;font-weight:560;line-height:1.35;overflow-wrap:anywhere}
+#topics a span:first-child{font:12px ui-monospace,monospace;color:#627670}
+#topics a:hover{border-color:#b3cac0}
+#topics a[aria-current]{background:var(--ink);color:white}
+#topics a[aria-current] span:first-child{color:#acd5ca}
+main{display:flex;min-width:0;flex-direction:column;background:white}
+header{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:12px 18px;border-bottom:1px solid var(--line);max-height:35vh;overflow:auto}
+h2{font-size:16px;letter-spacing:-.3px;margin:0;overflow-wrap:anywhere}
+header div{display:flex;align-items:center;flex-wrap:wrap;gap:6px;min-width:0}
+header a,button{border:1px solid var(--line);background:#fff;padding:6px 11px;font-size:13px;border-radius:6px;line-height:1.5;overflow-wrap:anywhere}
+header a:hover,button:hover{background:#ecf6f3}
+header a[aria-current]{background:#e4f2ee;border-color:#a2c9be;color:#114d41;font-weight:650}
+#versions a[aria-current]{background:var(--ink);color:white;border-color:var(--ink)}
+#versions:not(:empty)::before{content:"Edição";font-size:12px;font-weight:600;color:#4e665f;margin-right:3px}
+#versions:not(:empty){padding-left:9px;margin-left:3px;border-left:1px solid #ccd8d4}
+iframe{border:0;width:100%;background:white;flex:1;min-height:0}
+#mobile{display:none}
+#origin{color:var(--accent);font-weight:650}
+#origin-panel{border:1px solid var(--line);padding:clamp(19px,3vw,31px);width:min(490px,94vw);max-height:90dvh;color:var(--ink);border-radius:14px;background:#fff;box-shadow:0 14px 60px #19382d26;overflow:auto}
+#origin-panel::backdrop{background:rgba(12,34,33,.36)}
+#origin-panel .eyebrow{margin:0}
+#origin-panel form{display:flex;align-items:center;justify-content:space-between;gap:14px}
+#origin-panel h2{font:normal 29px/1.13 Georgia,serif;letter-spacing:-.6px;margin:16px 0 10px}
+#origin-panel p{color:#526860;font-size:14px}
+#origin-data{margin:17px 0}
+#origin-data>div{display:grid;grid-template-columns:minmax(90px,30%) 1fr;gap:12px;border-top:1px solid var(--line);padding:12px 0}
+#origin-data dt{font-weight:600;font-size:13px}
+#origin-data dd{margin:0;overflow-wrap:anywhere;font-size:14px}
+#origin-more{display:inline-block;background:var(--ink);color:white;padding:10px 16px;border-radius:7px;font-weight:600;margin-top:8px;font-size:14px}
+#origin-more[hidden]{display:none}
+#origin-digest{overflow-wrap:anywhere;font-size:12px;display:block;padding:8px 0;color:#34564a}
+#origin-panel summary{cursor:pointer;font-size:13px}
+body.compact{grid-template-columns:1fr}
+body.compact nav,#toggle[hidden]{display:none}
+@media(max-width:920px){
+body{display:flex;flex-direction:column}nav{display:none}#mobile{display:block;min-width:0;width:100%;font-weight:650;max-width:100%;padding:7px;border:1px solid var(--line);border-radius:6px;background:#f5f8f6;color:#123e37}
+header{padding:9px 12px;gap:7px}h2,#toggle{display:none}main{flex:1;min-height:0}header>div{width:100%}header a{padding:6px 9px}
+#parts{max-width:100%;flex-wrap:nowrap;white-space:nowrap;overflow-x:auto;scrollbar-width:thin}#versions:not(:empty){padding:0;border:0;margin:0}
+}
+#snapshots:not([hidden]){display:grid;gap:5px;border-top:1px solid var(--line);margin:19px 4px 0;padding-top:18px}
+#snapshots>p{margin:0 3px 5px}
+#snapshots a{font-size:13px;color:var(--accent);padding:6px 4px}
+#snapshots a[aria-current]{font-weight:700}
+#snapshot-info{font-size:12px;color:#50665e}
+@media(max-width:740px){#snapshot-info{display:none}}
+</style>
+</head>
+<body>
+<nav aria-label="Assuntos"><p class="eyebrow">EnterpriseOS</p><h1>Visões do projeto</h1><p id="count" class="eyebrow"></p><div id="topics"></div><div id="snapshots" hidden></div></nav>
+<main>
+<header>
+<select id="mobile" aria-label="Escolher assunto"></select>
+<div><button type="button" id="toggle" aria-expanded="true" aria-controls="topics">Ocultar menu</button><h2 id="title"></h2></div>
+<div><div id="parts"></div><div id="versions" role="group" aria-label="Edição do documento"></div><button type="button" id="origin" aria-haspopup="dialog">Origem</button></div>
+</header>
+<iframe id="viewer" title="Visão selecionada" sandbox="allow-scripts allow-downloads allow-popups" referrerpolicy="no-referrer"></iframe>
+</main>
+<dialog id="origin-panel" aria-labelledby="origin-title">
+<form method="dialog"><span class="eyebrow">Registro desta edição</span><button autofocus>Fechar</button></form>
+<h2 id="origin-title">Quem registrou esta edição?</h2>
+<p id="origin-topic"></p>
+<dl id="origin-data"></dl>
+<details><summary>Identificador do conteúdo · SHA-256</summary><code id="origin-digest"></code></details>
+<p id="origin-note"></p>
+<a id="origin-more">Ver assinatura e fontes</a>
+</dialog>
+<script type="application/json" id="views-data"><!--views-data--></script>
+<script>
+const el = id => document.getElementById(id);
+const catalog = JSON.parse(el('views-data').textContent);
+const topics = catalog.topics;
+const history_items = catalog.snapshots || [];
+const time_label = r => r.timestamp.slice(8,10) + '/' + r.timestamp.slice(5,7) + '/' + r.timestamp.slice(0,4) + ' · ' + r.timestamp.slice(11,13) + 'h' + r.timestamp.slice(13,15) + ' UTC';
+if (catalog.architecture) topics.unshift({ id: 'architecture', title: 'Arquitetura', pages: [{ id: 'main', label: 'Mapa do projeto' }] });
+// One entry per subject. The list is newest first, so the first file of a subject is its current edition.
+for (const record of history_items) {
+  let topic = topics.find(item => item.id === record.topic);
+  if (record.topic === 'architecture' && catalog.architecture || topic?.pages.some(page => page.record)) continue;
+  const page = { id: '@map', label: 'Mapa', record };
+  if (!topic) topics.push({ id: record.topic, title: record.title, pages: [page] });
+  else {
+    const written = Math.max(...topic.pages.map(item => Date.parse(item.origin?.generated_at ?? item.origin?.recorded_at) || 0));
+    if (written >= Date.parse(record.generated_at)) topic.pages.push(page);
+    else {
+      topic.pages.unshift(page);
+      if (topic.archived) topic.title = record.title;
+      delete topic.archived;
+    }
+  }
+}
+const archived = topics.filter(t => t.archived);
+function link(parent, title, href, selected) {
+  const a = document.createElement('a');
+  a.textContent = title;
+  a.href = href;
+  if (selected) a.setAttribute('aria-current', 'page');
+  el(parent).append(a);
+  return a;
+}
+const active = topics.filter(t => !t.archived);
+el('count').textContent = topics.length ? topics.length + (topics.length === 1 ? ' análise' : ' análises') : '';
+// With one subject there is nothing to choose, so the report gets the whole width.
+if (topics.length <= 1) {
+  document.body.classList.add('compact');
+  el('toggle').hidden = true;
+}
+for (const [i, topic] of active.entries()) {
+  const href = '#' + topic.id + '/' + topic.pages[0].id;
+  const a = link('topics', '', href);
+  const number = document.createElement('span');
+  number.textContent = String(i + 1).padStart(2, '0');
+  number.setAttribute('aria-hidden','true');
+  const label = document.createElement('span');
+  label.textContent = topic.title;
+  a.append(number, label);
+  el('mobile').add(new Option('Visões   /   ' + topic.title, href));
+}
+if (archived.length) {
+  const heading = document.createElement('p');
+  heading.className = 'eyebrow';
+  heading.textContent = 'Arquivadas';
+  el('snapshots').hidden = false;
+  el('snapshots').append(heading);
+}
+for (const t of archived) {
+  const href = '#' + t.id + '/' + t.pages[0].id;
+  link('snapshots', t.title, href).dataset.topic = t.id;
+  el('mobile').add(new Option('Arquivada   /   ' + t.title, href));
+}
+el('mobile').onchange = event => location.hash = event.target.value;
+el('toggle').onclick = () => {
+  const hidden = document.body.classList.toggle('compact');
+  el('toggle').textContent = hidden ? 'Mostrar menu' : 'Ocultar menu';
+  el('toggle').setAttribute('aria-expanded', String(!hidden));
+};
+// Fragment links in srcdoc otherwise resolve against the menu and open a nested menu.
+function local_links(fragment) {
+  document.addEventListener('click', event => {
+    const link = event.target.closest('a[href^="#"]');
+    if (!link || event.defaultPrevented) return;
+    event.preventDefault();
+    const target = link.getAttribute('href');
+    if (target.startsWith('#view/')) parent.postMessage({ view: target.slice(6) }, '*');
+    else if (location.hash !== target) location.hash = target;
+    else document.getElementById(target.slice(1))?.scrollIntoView();
+  });
+  window.addEventListener('hashchange', () => parent.postMessage({ section: location.hash.slice(1) }, '*'));
+  if (fragment) location.hash = fragment;
+}
+window.addEventListener('message', event => {
+  const frame = el('viewer');
+  if (event.source !== frame.contentWindow) return;
+  const section = event.data?.section;
+  if (typeof section === 'string') {
+    if (section.length > 1200 || !/^[\w.%-]*(?:\/[\w.%-]+)*$/.test(section) || section.startsWith('view/')) return;
+    const url = frame.dataset.address + (section ? '/' + section : '');
+    if (url !== location.hash) history.replaceState(null, '', url);
+    return;
+  }
+  if (typeof event.data?.view !== 'string') return;
+  const [topic, part] = event.data.view.split('/');
+  if (topics.some(t => t.id === topic && t.pages.some(p => p.id === part))) location.hash = event.data.view;
+});
+function origin_of(source, address, title) {
+  const input = catalog.provenance?.inputs.find(item => item.source === source);
+  const panel = el('origin-panel');
+  if (panel.open) panel.close();
+  el('origin').hidden = !input;
+  el('origin').onclick = () => {
+    const when = raw => raw ? new Date(raw).toLocaleString('pt-BR',{timeZone:'UTC'}) + ' UTC' : 'Sem registro';
+    el('origin-topic').textContent = title;
+    el('origin-data').replaceChildren();
+    for(const [term,value] of [['Modelo',input.model || 'Autoria desconhecida'],['Ambiente',input.harness || 'Sem registro'],['Criação',when(input.generated_at)],['Fontes',input.source_count ? input.source_count + (input.source_count === 1 ? ' arquivo' : ' arquivos') : 'Sem lista de arquivos']]){
+      const row=document.createElement('div'),dt=document.createElement('dt'),dd=document.createElement('dd');
+      dt.textContent=term;dd.textContent=value;row.append(dt,dd);el('origin-data').append(row);
+    }
+    el('origin-digest').textContent=input.sha256;
+    el('origin-note').textContent=input.model
+      ? 'O modelo foi declarado pelo autor. Cada etapa pode ter uma origem diferente.'
+      : 'O arquivo foi preservado sem identificação do autor. A data de inclusão no menu não comprova quando foi criado.';
+    if(input.inputs?.length){
+      const row=document.createElement('div'),term=document.createElement('dt'),sources=document.createElement('dd');
+      term.textContent='Entradas';
+      for(const item of input.inputs){
+        const line=document.createElement('div');
+        line.textContent=item.source;
+        line.title=item.sha256 || '';
+        sources.append(line);
+      }
+      row.append(term,sources);el('origin-data').append(row);
+    }
+    el('origin-more').hidden=input.has_signature === false || !input.model || !input.source_count;
+    el('origin-more').href=address+'/signature';
+    el('origin-more').onclick=()=>panel.close();
+    el('origin-digest').parentElement.open=false;
+    panel.showModal();
+  };
+}
+function show() {
+  let [id, section, ...path] = (location.hash.slice(1) || catalog.latest || '').split('/');
+  if (id === '@snapshot') {
+    // Older links named one edition. They lead to the current analysis of that subject.
+    const subject = history_items.find(item => item.hash.slice(0,12) === section)?.topic ?? catalog.replaced?.[section];
+    [id, section] = [subject, subject === 'architecture' && catalog.architecture ? 'main' : '@map'];
+  }
+  const topic = topics.find(item => item.id === id) ?? active[0] ?? topics[0];
+  const page = topic.pages.find(item => item.id === section) ?? topic.pages[0];
+  const record = page.record;
+  const before = Boolean(page.before && path[0] === '@previous');
+  const fragment = path.slice(before ? 1 : 0).join('/');
+  const base = '#' + topic.id + '/';
+  const address = base + page.id;
+  const selected = active.indexOf(topic);
+  const item_link = base + topic.pages[0].id;
+  el('mobile').value = item_link;
+  for (const a of el('snapshots').querySelectorAll('a')) {
+    if (a.dataset.topic === topic.id) a.setAttribute('aria-current','page');
+    else a.removeAttribute('aria-current');
+  }
+  [...el('topics').children].forEach((a,i) => {
+    if (i === selected) a.setAttribute('aria-current','page');
+    else a.removeAttribute('aria-current');
+  });
+  el('title').textContent = topic.title;
+  document.title = topic.title + ' · Visões do projeto';
+  el('parts').replaceChildren();
+  el('versions').replaceChildren();
+  if (topic.pages.length > 1) {
+    for (const part of topic.pages) link('parts', part.label, base + part.id, part === page);
+  }
+  if (record) {
+    const date = document.createElement('span');
+    date.id = 'snapshot-info';
+    date.textContent = 'Atualizada em ' + time_label(record);
+    el('versions').append(date);
+    const open = link('versions','Abrir arquivo ↗',record.file);
+    open.target='_blank';
+    open.rel='noopener noreferrer';
+  }
+  if (page.before) {
+    link('versions','Antes',address + '/@previous',before);
+    link('versions','Depois',address,!before);
+  }
+  const frame = el('viewer').cloneNode(false);
+  frame.title = topic.title + ' · ' + page.label + (before ? ' · Antes' : '');
+  frame.dataset.address = address + (before ? '/@previous' : '');
+  const source = record ? 'doc/' + record.file : topic.id === 'architecture'
+    ? (catalog.architecture === 'architecture.html' ? 'doc/architecture.html' : 'docs/architecture.html')
+    : 'view://' + topic.id + '/' + page.id + (before ? '/before' : '');
+  origin_of(source,frame.dataset.address,frame.title);
+  frame.removeAttribute('src');
+  frame.removeAttribute('srcdoc');
+  if (record || topic.id === 'architecture') frame.src = (record ? record.file : catalog.architecture) + (fragment ? '#' + fragment : '');
+  else {
+    const target = JSON.stringify(fragment).replaceAll('<','\\u003c');
+    const script = '<script>(' + local_links.toString() + ')(' + target + ')<\/script>';
+    const policy = "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; media-src data: blob:; base-uri 'none'; form-action 'none'";
+    const document_body = (before ? page.before : page.html).replace(/^\s*<!doctype\s+html\s*>/i, '');
+    frame.srcdoc = '<!doctype html><meta http-equiv="Content-Security-Policy" content="' + policy + '">' + document_body + script;
+  }
+  el('viewer').replaceWith(frame);
+}
+window.addEventListener('hashchange', show);
+show();
+</script>
+</body>
+</html>
