@@ -3,7 +3,7 @@
   "name": "lendario-os",
   "displayName": "LendárioOS",
   "logo": "assets/lendario-os.svg",
-  "version": "0.7.0",
+  "version": "0.0.2",
   "description": "MHTE: Minimal Harness Thin for Entrepreneurs. A sua software house, sem você ser técnico. Do pedido ao software testado e revisado.",
   "suggestedPrompts": [
     "Retome a entrega em aberto neste projeto com o LendárioOS.",

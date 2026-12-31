@@ -14,9 +14,36 @@ For a draft, name the change, scope, assertions, reviewer, unresolved risks, mig
 4. After an authorized push or merge, list the provider runs for the exact resulting commit. Follow downstream publications through completion. Report skipped, inaccessible, missing or outstanding runs explicitly. Keep branch arrival and each publication separate. Link each release or deployment to its own provider attempt, authorization and destination observation. Never retry automatically.
 5. Review the file and line indicated by `inspect.floating_versions` in workflows that publish. A pinned action can still install a moving tool version. This is a literal YAML scan for `latest` in version fields, not a determination of active jobs. Check `unscanned_ci` for oversized or unreadable files. Report repeated publication failures on the main branch with the last successful run, duration, affected releases and owner. Treat two consecutive failures still open a day after the second as a signal to investigate, pending validation on fresh history.
 
+## Version
+
+One rule for every project whose version lives in the root `package.json` or a plugin manifest. A project with its own release tool or written version policy keeps it.
+
+1. **Work never touches the number.** A feature, fix or docs branch writes its notes under `## Não publicado` or `## [Unreleased]`. Two branches that each pick a number collide, and the number stops meaning anything.
+2. **Only `release/X.Y.Z` raises it, one step from the main branch.** Group what is ready. A second version on the same day needs an urgent fix as its reason.
+3. **Patch is the only step you choose.** It covers fixes and features while the project is below 1.0. From 1.0 on, propose minor for a new capability and major for a break. Minor, major and a restart need the person's own words, recorded in the changelog. Never infer them from an approved spec, a passing review or the size of the diff.
+4. **A version exists when its tag exists.** Tag it before preparing the next one. A tagged number is never reused, moved or replaced.
+
+Run in order:
+
+```
+los ship version
+los ship version --next patch
+git switch -c release/X.Y.Z
+los ship version --next patch --confirm
+los ship version --check --base origin/main
+```
+
+The first command shows the current number, pending notes and other branches that claim a different one. Without `--confirm` nothing is written. For minor or major add `--by NAME --statement WORDS`. After the authorized merge, tag the merge commit and run `los ship version --check --tag vX.Y.Z` before pushing the tag, since that push may publish.
+
+In CI run the check on pull requests with `--base HEAD^1 --branch "$BRANCH"`, a full checkout and the branch name passed through the environment. Without that job the rule is only guidance, so say so.
+
+An inflated number can go back once with `--restart X.Y.Z` and the person's approval. The old versions move to `## Numeração antiga` and their tags stay. First confirm on a temporary profile or registry that each installer accepts a lower number. npm and most stores do not replace a higher published version, so do not restart there.
+
+`unsupported_version` covers prereleases. For Python, Rust and other manifests follow the same four rules with the project's own tool.
+
 ## Release
 
-Use the project's version policy. Align manifests, lockfiles and changelog. Check breaking changes, configuration, migration compatibility and rollout order. Inspect package contents, excluded files, license and reproducible build evidence. Bind tag, artifact digest and release notes to the reviewed commit. Protect signing material. Never replace a published tag or version silently. Record the provider run and verify the exact published artifact.
+Follow the Version section above. Align manifests, lockfiles and changelog. Check breaking changes, configuration, migration compatibility and rollout order. Inspect package contents, excluded files, license and reproducible build evidence. Bind tag, artifact digest and release notes to the reviewed commit. Protect signing material. Never replace a published tag or version silently. Record the provider run and verify the exact published artifact.
 
 ## Infrastructure
 

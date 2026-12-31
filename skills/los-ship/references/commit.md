@@ -32,6 +32,8 @@ Group files that explain one change together: code with its test, documentation 
 
 Follow the project's commit rules, then the style and language of `recent_subjects`. Without a pattern use `type: subject`, up to 72 characters. Say why in the body when the diff does not show it. Add trailers only when the project or host requires them. State only checks you actually ran.
 
+Never raise the version to describe a commit. Notes go under the unreleased heading of the changelog. If the diff changes the number outside `release/X.Y.Z`, leave those lines out and say so. See [Version](delivery.md).
+
 ## 4. Commit
 
 For each group, in dependency order:

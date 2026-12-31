@@ -8,7 +8,7 @@
 
 Você descreve o que quer construir e aprova a especificação. O time de agentes projeta, testa, implementa e revisa com provas ligadas à versão exata do código.
 
-Este repositório distribui o plugin nativo oficial do **LendárioOS** (`v0.7.0`).
+Este repositório distribui o plugin nativo do **LendárioOS**. O código é público para consulta e instalação, sob [licença proprietária](LICENSE).
 
 ---
 
@@ -95,7 +95,7 @@ agy plugin list
 
 Abra uma nova sessão após instalar.
 
-> O [marketplace](.claude-plugin/marketplace.json) também disponibiliza como opção separada o plugin [`contexto-300k`](https://github.com/oalanicolas/contexto-300k) (handoff automático antes da compactação de contexto). A instalação do `lendario-os` não depende dele.
+> O marketplace também disponibiliza como opção separada o plugin [`contexto-300k`](https://github.com/oalanicolas/contexto-300k) (handoff automático antes da compactação de contexto). A instalação do `lendario-os` não depende dele.
 
 ---
 

@@ -41,6 +41,10 @@ const HELP = `LendárioOS · Entregas de software no repositório Git\n\nUso  lo
   commit inspect [PATH ...]                       conferir branch, arquivos e riscos antes do commit
   ship commit-inspect [PATH ...]                  atalho equivalente em ship para inspecionar o commit
   ship inspect [--compose_file FILE ...]           distinguir CI da raiz, componentes, infraestrutura e release
+  ship version                                    ver a versão, a tag, as notas pendentes e as branches com outro número
+  ship version (--next patch|minor|major | --restart X.Y.Z) [--by NAME --statement WORDS] [--confirm]
+    A prévia não grava. minor, major e restart requerem --by e --statement. A gravação ocorre em release/X.Y.Z.
+  ship version --check (--base REF [--branch NAME] | --tag vX.Y.Z)   recusar número fora da regra
   ship identity --revision REF ARTIFACT [--provenance FILE --trust ABSOLUTE_FILE]
   ship authorize OP SCOPE --by NAME --statement WORDS --recovery PLAN [--work SLUG] [--expires_at UTC]
     SCOPE = --action push|pr|merge|ci|release|infra|deploy|rollback --target TARGET --revision REF

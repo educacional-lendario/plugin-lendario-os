@@ -1,7 +1,9 @@
 {
   "name": "lendario-os",
   "description": "LendárioOS, um MHTE (Minimal Harness Thin for Entrepreneurs).",
-  "owner": { "name": "Alan Nicolas" },
+  "owner": {
+    "name": "Alan Nicolas"
+  },
   "plugins": [
     {
       "name": "lendario-os",
@@ -12,7 +14,10 @@
     },
     {
       "name": "contexto-300k",
-      "source": { "source": "github", "repo": "oalanicolas/contexto-300k" },
+      "source": {
+        "source": "github",
+        "repo": "oalanicolas/contexto-300k"
+      },
       "category": "productivity",
       "homepage": "https://github.com/oalanicolas/contexto-300k",
       "description": "Handoff automático antes da compactação no Claude Code, Codex e Antigravity. No Claude Code, também limita o contexto a 300 mil tokens."
